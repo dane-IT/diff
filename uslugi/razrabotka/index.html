@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EDF1F4">
+  <!-- Разрешение на переход между страницами. Здесь, а не в стилях: страницу могут показать раньше, чем загрузятся стили -->
+  <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  
+  <title>Запустим продукт с нуля | DIFF</title>
+  <meta name="description" content="Разработка под ключ: Доводим идею до работающего сервиса. Сначала запускаем главное, потом выпускаем новую версию каждую неделю. Срок и цена: первый релиз через 4 недели, от 900 000 ₽.">
+  <link rel="canonical" href="https://dane-it.github.io/diff/uslugi/razrabotka/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Запустим продукт с нуля | DIFF">
+  <meta property="og:description" content="Разработка под ключ: Доводим идею до работающего сервиса. Сначала запускаем главное, потом выпускаем новую версию каждую неделю. Срок и цена: первый релиз через 4 недели, от 900 000 ₽.">
+  <meta property="og:url" content="https://dane-it.github.io/diff/uslugi/razrabotka/">
+  <meta property="og:image" content="https://dane-it.github.io/diff/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/diff/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/diff/assets/geist-B3LM1Hgb.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Страницу услуги Chrome открывает заранее, пока курсор на полосе: фото успевает загрузиться до перехода -->
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".strip a, .next a, .services-menu a"},"eagerness":"moderate"}]}</script>
+  <script>
+    // До первой отрисовки: стили различают страницу со скриптами и без них, а первый экран — первый вход, переход внутри сайта и «Назад»
+    (() => {
+      const { documentElement: root, referrer } = document;
+      const { type } = performance.getEntriesByType('navigation')[0] ?? {};
+      root.dataset.js = '';
+      // Скрипт не загрузился — показываем страницу так же, как без JavaScript
+      addEventListener('error', ({ target }) => { if (target.tagName === 'SCRIPT') delete root.dataset.js; }, true);
+      if (type === 'back_forward') root.dataset.entry = 'back';
+      // Место на странице возвращает сам браузер, и с плавной прокруткой он катил бы её от начала. Плавность включит первое действие
+      if (type === 'back_forward' || type === 'reload') {
+        root.style.scrollBehavior = 'auto';
+        for (const act of ['pointerdown', 'keydown']) addEventListener(act, () => { root.style.scrollBehavior = ''; }, { once: true, capture: true });
+      }
+      if (type === 'navigate' && referrer.startsWith(location.origin + '/diff/')) root.dataset.entry = 'inside';
+
+      // Полоса, которая ведёт на новую страницу, на время перехода получает имя её первого экрана
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (!viewTransition || !activation) return;
+        const { pathname } = new URL(activation.entry.url);
+        const link = [...document.querySelectorAll('.strip[data-open] a, .next a')].find((a) => a.pathname === pathname);
+        const { top, bottom } = link?.getBoundingClientRect() ?? {};
+        const grows = bottom > 0 && top < innerHeight && activation.navigationType === 'push';
+        const named = [[document.querySelector('.intro'), 'none'], ...(grows ? [[link.parentElement, 'service'], [link, 'service-text']] : [])].filter(([element]) => element);
+        for (const [{ style }, name] of named) style.viewTransitionName = name;
+        viewTransition.finished.finally(() => { for (const [{ style }] of named) style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+  <script type="module" crossorigin src="/diff/assets/index-BeQIqFeN.js"></script>
+  <link rel="stylesheet" crossorigin href="/diff/assets/index-YU_ImzpR.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  
+  <header class="header">
+    <a class="header__logo" href="/diff/" aria-label="DIFF студия разработки ПО, на главную"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span> <span class="header__about">студия <br>разработки ПО</span></a>
+    <nav class="header__nav" aria-label="Разделы">
+      <ul>
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li>
+          <button type="button" popovertarget="spisok-uslug">Услуги <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="services-menu" id="spisok-uslug" popover><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b><span>Найдём, что тормозит, и уберём</span></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b><span>От идеи до первого релиза</span></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b><span>Инженеры в ваш процесс</span></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b><span>Рутину делает модель, решает человек</span></a></li>
+          </ul></div>
+        </li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="button header__cta" href="/diff/kontakty/">Обсудить проект</a>
+    <button class="header__open" type="button" data-open-menu>Меню</button>
+    <dialog class="menu" aria-label="Меню">
+      <div class="menu__top"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span><form method="dialog"><button>Закрыть</button></form></div>
+      <ul class="menu__main">
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li><p>Услуги</p><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b></a></li>
+        </ul></li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+      <a class="button" href="/diff/kontakty/">Обсудить проект</a>
+    </dialog>
+  </header>
+  <main id="main" class="service" data-color="blue">
+    <section class="intro">
+      <div class="tall" data-color="blue" aria-hidden="true"><span class="tall__light" style="--x:40;--w:16;--y:66;--i:0;--from:var(--glow-1);--to:var(--glow-2)"><i></i></span><i class="tall__panel" style="--x:40;--w:16;--y:66;--i:0"></i><span class="tall__light" style="--x:56;--w:19;--y:44;--i:1;--from:var(--glow-1);--to:var(--glow-3)"><i></i></span><i class="tall__panel" style="--x:56;--w:19;--y:44;--i:1"></i><span class="tall__light" style="--x:75;--w:25;--y:18;--i:2;--from:var(--glow-1);--to:var(--glow-2)"><i></i></span><i class="tall__panel" style="--x:75;--w:25;--y:18;--i:2"></i></div>
+      <nav class="crumbs label" aria-label="Где я"><a href="/diff/#uslugi">Услуги</a> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span aria-current="page">Разработка под ключ</span></nav>
+      <h1>Запустим продукт с нуля</h1>
+      <p class="intro__lead">Доведём идею до работающего сервиса: продумаем, нарисуем, напишем и запустим. Первую версию вы увидите через четыре недели.</p>
+      <a class="button button--color" href="/diff/kontakty/?usluga=razrabotka">Описать задачу</a>
+      <dl class="intro__terms"><div><dt>Срок</dt><dd>первый релиз через 4 недели</dd></div><div><dt>Цена</dt><dd>от 900 000 ₽</dd></div></dl>
+    </section>
+    <section class="section signs" aria-labelledby="signs-title">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg>
+      <div class="head">
+        <h2 id="signs-title">Идея есть, а сервиса пока нет</h2>
+        <div class="head__side"><p>Три признака, что пора</p></div>
+      </div>
+      <ol class="signs__list">
+        <li><span class="signs__no" aria-hidden="true">01</span><p><b>Заявки живут в мессенджерах,</b> и часть из них теряется</p></li>
+        <li><span class="signs__no" aria-hidden="true">02</span><p><b>Готовые программы</b> не подходят под то, как вы работаете</p></li>
+        <li><span class="signs__no" aria-hidden="true">03</span><p><b>Есть твёрдый срок:</b> сезон, выставка или договор с партнёром</p></li>
+      </ol>
+    </section>
+    <section class="section section--dark results" aria-labelledby="results-title">
+      <div class="results__text">
+        <h2 id="results-title">Работающий сервис, а не папка с макетами</h2>
+        <p>Показываем результат каждую неделю, поэтому в конце не будет сюрпризов.</p>
+        <a class="button button--color" href="/diff/kontakty/?usluga=razrabotka">Описать задачу</a>
+      </div>
+      <ul class="results__list">
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg></span><div><h3>Первый релиз за месяц</h3><p>Начинаем с того, за что клиенты уже готовы платить.</p></div></li>
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span><div><h3>Код принадлежит вам</h3><p>Репозиторий, доступы и документация с первого дня лежат у вас.</p></div></li>
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 4.500a3.500 3.500 0 0 1 0 6M18 14.200a4 4 0 0 1 3 3.800v2"/></svg></span><div><h3>Одна команда</h3><p>Одни и те же люди ведут проект от первой встречи до запуска.</p></div></li>
+      </ul>
+    </section>
+    <section class="section section--paper includes" aria-labelledby="includes-title">
+      <div>
+        <h2 id="includes-title">Что входит</h2>
+        <div class="folds">
+          <details name="sostav" open><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Проработка идеи</span></summary><p>Собираем сценарии, убираем лишнее и договариваемся, что войдёт в первую версию.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Дизайн</span></summary><p>Рисуем экраны и проверяем их на пяти-шести будущих пользователях.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Разработка</span></summary><p>Сайт, личный кабинет, приложение или внутренняя панель: то, что нужно именно вам.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Интеграции</span></summary><p>Подключаем оплату, доставку, склад, бухгалтерию и карты.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Тестирование</span></summary><p>Проверяем на телефонах и компьютерах, в том числе на медленном интернете.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Запуск и поддержка</span></summary><p>Выпускаем, следим за ошибками и первый месяц сопровождаем без доплаты.</p></details>
+        </div>
+      </div>
+      <div class="frame" data-panels="3" style="--ratio: 1"><img src="/diff/img/work/razrabotka-1280.webp" srcset="/diff/img/work/razrabotka-640.webp 640w, /diff/img/work/razrabotka-1280.webp 1280w" sizes="(max-width: 767px) 92vw, 40vw" width="1280" height="1280" alt="Две пары рук раскладывают на столе бумажные наброски экранов телефона" loading="lazy"></div>
+    </section>
+    <section class="section section--paper shift" aria-label="Что изменится">
+      <div class="shift__now">
+        <h2 class="caps"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Сейчас</h2>
+        <ul><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>Заявки записывают в таблицу и в чат</li><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>Оплату сверяют вручную по выписке</li><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>Клиент ждёт ответа до вечера</li></ul>
+        <p class="label">Ваш продукт сегодня</p>
+      </div>
+      <div class="shift__soon">
+        <h2 class="caps"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Скоро</h2>
+        <ul><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Клиент сам выбирает дату и платит</li><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Деньги и брони сходятся без сверки</li><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Подтверждение приходит через минуту</li></ul>
+        <p class="label">После работы с DIFF</p>
+      </div>
+    </section>
+    <section class="section section--paper example" id="kejs" aria-labelledby="kejs-title">
+      <div class="head">
+        <h2 id="kejs-title">Похожая задача, которую мы решили</h2>
+      </div>
+        <article class="case case--wide" data-color="blue">
+          <a href="#kejs-prichal">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="3"><div class="ui ui--prichal" data-version="after" role="img" aria-label="Карточка брони в сервисе «Причал»: дом у озера, 14–17 июля, итого 40 000 рублей"><div class="ui__view">
+  <div class="p-book">
+    <div class="p-book__photo"><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="(max-width: 767px) 92vw, 640px" width="720" height="540" alt="" loading="lazy"><div><b>Дом у озера</b><span>6 гостей, баня, свой причал</span></div></div>
+    <div class="p-book__body">
+      <div class="p-cal"><p><b>14–17 июля</b><span>июль 2026</span></p><div class="p-cal__grid"><small>пн</small><small>вт</small><small>ср</small><small>чт</small><small>пт</small><small>сб</small><small>вс</small><span></span><span></span><span>1</span><span>2</span><span>3</span><span class="is-busy">4</span><span class="is-busy">5</span><span class="is-busy">6</span><span class="is-busy">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="is-on is-first">14</span><span class="is-on">15</span><span class="is-on">16</span><span class="is-on is-last">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="is-busy">24</span><span class="is-busy">25</span><span class="is-busy">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
+      <div class="p-sum">
+        <p><span>3 ночи × 12 000 ₽</span><b>36 000 ₽</b></p>
+        <p class="p-sum__boat"><img src="/diff/img/ui/prichal-boat-720.webp" srcset="/diff/img/ui/prichal-boat-320.webp 320w, /diff/img/ui/prichal-boat-720.webp 720w" sizes="60px" width="720" height="540" alt="" loading="lazy"><span>Лодка на все дни</span><b>4 000 ₽</b></p>
+        <p class="p-sum__all"><span>Итого</span><b>40 000 ₽</b></p>
+        <div class="p-sum__go">Оплатить</div>
+      </div>
+    </div>
+  </div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>Бронь домов «Причала»</span> переехала из переписки в сервис за 14 недель</h3>
+              <p class="case__client label">Причал</p>
+            </div>
+          </a>
+        </article>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="tall" data-color="blue" aria-hidden="true"><span class="tall__light" style="--x:38;--w:22;--y:22;--i:0;--from:var(--glow-1);--to:var(--glow-2)"><i></i></span><i class="tall__panel" style="--x:38;--w:22;--y:22;--i:0"></i><span class="tall__light" style="--x:60;--w:33;--y:8;--i:1;--from:var(--glow-1);--to:var(--glow-3)"><i></i></span><i class="tall__panel" style="--x:60;--w:33;--y:8;--i:1"></i></div>
+      <h2 class="caps" id="cta-title"><span>Первый релиз</span> <span>через <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 4 недели</span></h2>
+      <div class="head__side">
+        <p>Начнём с разговора: полчаса, без обязательств</p>
+        <a class="button" href="/diff/kontakty/?usluga=razrabotka">Обсудить проект</a>
+      </div>
+      <p class="rating"><span class="rating__mark" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><span><b>4,9</b> / 5 <span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><br>средняя оценка клиентов после релиза</span></p>
+    </section>
+    <section class="next" aria-label="Следующая услуга" data-color="violet">
+      <a href="/diff/uslugi/komanda/"><span class="label">Следующая услуга</span><span class="next__name">Команда в помощь</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__about">Студия разработки ПО. Ускоряем, запускаем, усиливаем и показываем разницу.</p>
+      <nav aria-label="Услуги в подвале">
+        <h2>Услуги</h2>
+        <ul><li><a href="/diff/uslugi/audit/">Аудит и ускорение</a></li><li><a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></li><li><a href="/diff/uslugi/komanda/">Команда в помощь</a></li><li><a href="/diff/uslugi/ii/">Данные и ИИ</a></li></ul>
+      </nav>
+      <nav aria-label="Разделы в подвале">
+        <h2>Разделы</h2>
+        <ul><li><a href="/diff/#kejsy">Кейсы</a></li><li><a href="/diff/#kak-rabotaem">Как работаем</a></li><li><a href="/diff/#otzyvy">Отзывы</a></li><li><a href="/diff/#voprosy">Вопросы</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__logo" aria-hidden="true"><svg class="visually-hidden" aria-hidden="true"><linearGradient id="footer-mark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9B99FF"/><stop offset=".45" stop-color="#D9B0E6"/><stop offset="1" stop-color="#FFC36A"/></linearGradient></svg><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span></p>
+      <a class="footer__write" href="/diff/kontakty/"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Написать нам</a>
+    </div>
+    <p class="footer__end">© 2026 DIFF</p>
+  </footer>
+  <dialog class="drawer" id="kejs-prichal" aria-labelledby="kejs-prichal-title" data-color="blue">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Причал <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Аренда домов и лодок у воды</p><a class="drawer__close" href="#kejs" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-prichal-title">Бронь домов «Причала» переехала из переписки в сервис за 14 недель</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--prichal" data-version="after" role="img" aria-label="Карточка брони в сервисе «Причал»: дом у озера, 14–17 июля, итого 40 000 рублей"><div class="ui__view">
+  <div class="p-book">
+    <div class="p-book__photo"><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="(max-width: 767px) 92vw, 640px" width="720" height="540" alt="" loading="lazy"><div><b>Дом у озера</b><span>6 гостей, баня, свой причал</span></div></div>
+    <div class="p-book__body">
+      <div class="p-cal"><p><b>14–17 июля</b><span>июль 2026</span></p><div class="p-cal__grid"><small>пн</small><small>вт</small><small>ср</small><small>чт</small><small>пт</small><small>сб</small><small>вс</small><span></span><span></span><span>1</span><span>2</span><span>3</span><span class="is-busy">4</span><span class="is-busy">5</span><span class="is-busy">6</span><span class="is-busy">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="is-on is-first">14</span><span class="is-on">15</span><span class="is-on">16</span><span class="is-on is-last">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="is-busy">24</span><span class="is-busy">25</span><span class="is-busy">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
+      <div class="p-sum">
+        <p><span>3 ночи × 12 000 ₽</span><b>36 000 ₽</b></p>
+        <p class="p-sum__boat"><img src="/diff/img/ui/prichal-boat-720.webp" srcset="/diff/img/ui/prichal-boat-320.webp 320w, /diff/img/ui/prichal-boat-720.webp 720w" sizes="60px" width="720" height="540" alt="" loading="lazy"><span>Лодка на все дни</span><b>4 000 ₽</b></p>
+        <p class="p-sum__all"><span>Итого</span><b>40 000 ₽</b></p>
+        <div class="p-sum__go">Оплатить</div>
+      </div>
+    </div>
+  </div></div></div></div><div class="compare__before"><div class="ui ui--prichal" data-version="before" role="img" aria-label="Бронь дома в переписке: даты, цену и предоплату уточняют сообщениями целый день"><div class="ui__view">
+  <div class="p-chat">
+    <div class="p-chat__bar"><i>П</i><div><b>Причал</b><small>бронь домов</small></div></div>
+    <div class="p-chat__list">
+      <div class="p-msg p-msg--out"><span>Здравствуйте! Дом у озера свободен 14–17 июля?</span><time>10:12</time></div>
+      <div class="p-msg p-msg--in"><span>Добрый день, уточню у хозяина</span><time>11:40</time></div>
+      <div class="p-msg p-msg--in"><span><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="200px" width="720" height="540" alt="" loading="lazy">Вроде свободен. 12 000 за ночь</span><time>15:05</time></div>
+      <div class="p-msg p-msg--out"><span>Три ночи, значит 36 000? И нужна лодка</span><time>15:20</time></div>
+      <div class="p-msg p-msg--in"><span>Лодка 4 000, всего 40 000. Предоплату на карту, чек пришлите сюда</span><time>18:47</time></div>
+      <div class="p-msg p-msg--out"><span>А если даты уже кто-то занял?</span><time>18:52</time></div>
+    </div>
+    <div class="p-chat__input"><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 9l-5.500 5.500a3 3 0 0 1-4.300-4.300l6-6a2 2 0 0 1 2.900 2.900l-6 6"/></svg><span>Сообщение</span></div>
+  </div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Бронь дома</dt><dd><span>переписка</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> оплата на сайте</dd></div><div><dt>Первый релиз</dt><dd>4 недели</dd></div><div><dt>Весь сервис</dt><dd>14 недель</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Даты и цены уточняли в мессенджерах. Дом могли пообещать двоим, а предоплату искали в банковской выписке.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>За четыре недели запустили календарь и оплату для трёх домов</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Добавили лодки, скидки и личный кабинет владельца</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Связали брони с бухгалтерией</span></li></ul>
+        <h3>Итог</h3><p>Гость сам выбирает даты и платит. Двойных броней больше нет.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></p><a class="button" href="/diff/kontakty/?usluga=razrabotka">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

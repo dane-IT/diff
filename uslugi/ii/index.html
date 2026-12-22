@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EDF1F4">
+  <!-- Разрешение на переход между страницами. Здесь, а не в стилях: страницу могут показать раньше, чем загрузятся стили -->
+  <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  
+  <title>Поставим ИИ на рутину | DIFF</title>
+  <meta name="description" content="Данные и ИИ: Отдаём модели разбор заявлений, писем и документов. Человек проверяет результат и принимает решение. Срок и цена: пилот за 3 недели, от 350 000 ₽.">
+  <link rel="canonical" href="https://dane-it.github.io/diff/uslugi/ii/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Поставим ИИ на рутину | DIFF">
+  <meta property="og:description" content="Данные и ИИ: Отдаём модели разбор заявлений, писем и документов. Человек проверяет результат и принимает решение. Срок и цена: пилот за 3 недели, от 350 000 ₽.">
+  <meta property="og:url" content="https://dane-it.github.io/diff/uslugi/ii/">
+  <meta property="og:image" content="https://dane-it.github.io/diff/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/diff/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/diff/assets/geist-B3LM1Hgb.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Страницу услуги Chrome открывает заранее, пока курсор на полосе: фото успевает загрузиться до перехода -->
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".strip a, .next a, .services-menu a"},"eagerness":"moderate"}]}</script>
+  <script>
+    // До первой отрисовки: стили различают страницу со скриптами и без них, а первый экран — первый вход, переход внутри сайта и «Назад»
+    (() => {
+      const { documentElement: root, referrer } = document;
+      const { type } = performance.getEntriesByType('navigation')[0] ?? {};
+      root.dataset.js = '';
+      // Скрипт не загрузился — показываем страницу так же, как без JavaScript
+      addEventListener('error', ({ target }) => { if (target.tagName === 'SCRIPT') delete root.dataset.js; }, true);
+      if (type === 'back_forward') root.dataset.entry = 'back';
+      // Место на странице возвращает сам браузер, и с плавной прокруткой он катил бы её от начала. Плавность включит первое действие
+      if (type === 'back_forward' || type === 'reload') {
+        root.style.scrollBehavior = 'auto';
+        for (const act of ['pointerdown', 'keydown']) addEventListener(act, () => { root.style.scrollBehavior = ''; }, { once: true, capture: true });
+      }
+      if (type === 'navigate' && referrer.startsWith(location.origin + '/diff/')) root.dataset.entry = 'inside';
+
+      // Полоса, которая ведёт на новую страницу, на время перехода получает имя её первого экрана
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (!viewTransition || !activation) return;
+        const { pathname } = new URL(activation.entry.url);
+        const link = [...document.querySelectorAll('.strip[data-open] a, .next a')].find((a) => a.pathname === pathname);
+        const { top, bottom } = link?.getBoundingClientRect() ?? {};
+        const grows = bottom > 0 && top < innerHeight && activation.navigationType === 'push';
+        const named = [[document.querySelector('.intro'), 'none'], ...(grows ? [[link.parentElement, 'service'], [link, 'service-text']] : [])].filter(([element]) => element);
+        for (const [{ style }, name] of named) style.viewTransitionName = name;
+        viewTransition.finished.finally(() => { for (const [{ style }] of named) style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+  <script type="module" crossorigin src="/diff/assets/index-BeQIqFeN.js"></script>
+  <link rel="stylesheet" crossorigin href="/diff/assets/index-YU_ImzpR.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  
+  <header class="header">
+    <a class="header__logo" href="/diff/" aria-label="DIFF студия разработки ПО, на главную"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span> <span class="header__about">студия <br>разработки ПО</span></a>
+    <nav class="header__nav" aria-label="Разделы">
+      <ul>
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li>
+          <button type="button" popovertarget="spisok-uslug">Услуги <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="services-menu" id="spisok-uslug" popover><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b><span>Найдём, что тормозит, и уберём</span></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b><span>От идеи до первого релиза</span></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b><span>Инженеры в ваш процесс</span></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b><span>Рутину делает модель, решает человек</span></a></li>
+          </ul></div>
+        </li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="button header__cta" href="/diff/kontakty/">Обсудить проект</a>
+    <button class="header__open" type="button" data-open-menu>Меню</button>
+    <dialog class="menu" aria-label="Меню">
+      <div class="menu__top"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span><form method="dialog"><button>Закрыть</button></form></div>
+      <ul class="menu__main">
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li><p>Услуги</p><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b></a></li>
+        </ul></li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+      <a class="button" href="/diff/kontakty/">Обсудить проект</a>
+    </dialog>
+  </header>
+  <main id="main" class="service" data-color="pink">
+    <section class="intro">
+      <div class="tall" data-color="pink" aria-hidden="true"><span class="tall__light" style="--x:38;--w:30;--y:38;--i:0;--from:var(--glow-1);--to:var(--glow-2)"><i></i></span><i class="tall__panel" style="--x:38;--w:30;--y:38;--i:0"></i><span class="tall__light" style="--x:68;--w:32;--y:58;--i:1;--from:var(--glow-1);--to:var(--glow-3)"><i></i></span><i class="tall__panel" style="--x:68;--w:32;--y:58;--i:1"></i></div>
+      <nav class="crumbs label" aria-label="Где я"><a href="/diff/#uslugi">Услуги</a> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span aria-current="page">Данные и ИИ</span></nav>
+      <h1>Поставим ИИ на рутину</h1>
+      <p class="intro__lead">Найдём работу, которую люди повторяют каждый день, и отдадим её модели. Решение всегда подтверждает сотрудник.</p>
+      <a class="button button--color" href="/diff/kontakty/?usluga=ii">Описать задачу</a>
+      <dl class="intro__terms"><div><dt>Срок</dt><dd>пилот за 3 недели</dd></div><div><dt>Цена</dt><dd>от 350 000 ₽</dd></div></dl>
+    </section>
+    <section class="section signs" aria-labelledby="signs-title">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg>
+      <div class="head">
+        <h2 id="signs-title">Люди заняты тем, что может делать машина</h2>
+        <div class="head__side"><p>Три признака, что пора</p></div>
+      </div>
+      <ol class="signs__list">
+        <li><span class="signs__no" aria-hidden="true">01</span><p><b>Сотрудники перепечатывают</b> данные из одного окна в другое</p></li>
+        <li><span class="signs__no" aria-hidden="true">02</span><p><b>Клиент ждёт,</b> пока кто-нибудь прочитает его документ</p></li>
+        <li><span class="signs__no" aria-hidden="true">03</span><p><b>Данных много,</b> а отчёт собирают вручную два дня</p></li>
+      </ol>
+    </section>
+    <section class="section section--dark results" aria-labelledby="results-title">
+      <div class="results__text">
+        <h2 id="results-title">Пилот на ваших документах, а не презентация</h2>
+        <p>Через три недели видно, сколько времени экономит модель и где она ошибается.</p>
+        <a class="button button--color" href="/diff/kontakty/?usluga=ii">Описать задачу</a>
+      </div>
+      <ul class="results__list">
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></svg></span><div><h3>Проверка на своих данных</h3><p>Берём ваши документы и честно считаем долю верных ответов.</p></div></li>
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span><div><h3>Решает человек</h3><p>Модель предлагает, сотрудник подтверждает. Спорное сразу уходит к нему.</p></div></li>
+        <li><span class="results__icon"><svg class="outline" viewBox="0 0 48 66" aria-hidden="true"><path d="M.5.700 47.500 17.800v47.500L.5 48.200z"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></span><div><h3>Данные под контролем</h3><p>Модель может работать на ваших серверах и ничего не отправлять наружу.</p></div></li>
+      </ul>
+    </section>
+    <section class="section section--paper includes" aria-labelledby="includes-title">
+      <div>
+        <h2 id="includes-title">Что входит</h2>
+        <div class="folds">
+          <details name="sostav" open><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Поиск задачи</span></summary><p>Смотрим, где рутина съедает больше всего часов, и выбираем одну задачу.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Подготовка данных</span></summary><p>Собираем примеры, убираем личное и размечаем правильные ответы.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Выбор модели</span></summary><p>Сравниваем несколько моделей по точности, скорости и цене.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Экран для сотрудника</span></summary><p>Показываем, откуда взято каждое значение: проверка занимает секунды.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Замер точности</span></summary><p>Считаем ошибки каждую неделю и сразу видим, если качество падает.</p></details>
+          <details name="sostav"><summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Подключение</span></summary><p>Встраиваем в вашу программу, чтобы не открывать ещё одно окно.</p></details>
+        </div>
+      </div>
+      <div class="frame" data-panels="3" style="--ratio: 1"><img src="/diff/img/work/ii-1280.webp" srcset="/diff/img/work/ii-640.webp 640w, /diff/img/work/ii-1280.webp 1280w" sizes="(max-width: 767px) 92vw, 40vw" width="1280" height="1280" alt="Сотрудница сверяет бумажное заявление с ноутбуком" loading="lazy"></div>
+    </section>
+    <section class="section section--paper shift" aria-label="Что изменится">
+      <div class="shift__now">
+        <h2 class="caps"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Сейчас</h2>
+        <ul><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>Одно заявление разбирают сорок минут</li><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>Опечатки находят через неделю</li><li><span class="shift__icon"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></span>В сезон очередь растёт на три дня</li></ul>
+        <p class="label">Ваш продукт сегодня</p>
+      </div>
+      <div class="shift__soon">
+        <h2 class="caps"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Скоро</h2>
+        <ul><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Две минуты на заявление</li><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Спорное поле подсвечено сразу</li><li><span class="shift__icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.500 5 5L20 6.500"/></svg></span>Очередь разбирают в тот же день</li></ul>
+        <p class="label">После работы с DIFF</p>
+      </div>
+    </section>
+    <section class="section section--paper example" id="kejs" aria-labelledby="kejs-title">
+      <div class="head">
+        <h2 id="kejs-title">Похожая задача, которую мы решили</h2>
+      </div>
+        <article class="case case--wide" data-color="pink">
+          <a href="#kejs-zont">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="3"><div class="ui ui--zont" data-version="after" role="img" aria-label="Новый экран «Зонта»: поля формы заполнены из бланка, спорная сумма ждёт проверки"><div class="ui__view">
+  <div class="z-new"><div class="z-new__bar"><b>Зонт</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Разобрано за 2 минуты</p><div><small>Номер полиса</small><span>44-1082-7<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Дата события</small><span>3 ноября 2026<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Заявитель</small><span>Ольга Миронова<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Что случилось</small><span>Залив соседями<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div class="is-odd"><small>Сумма ущерба</small><span>84 300 ₽<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8M10 15.500v.500"/></svg></span><em>Проверьте: цифра читается нечётко</em></div><div class="z-form__go"><u>Подтвердить</u></div></div>
+    </div>
+  </div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>«Зонт» разбирает заявление</span> за две минуты вместо сорока</h3>
+              <p class="case__client label">Зонт</p>
+            </div>
+          </a>
+        </article>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="tall" data-color="pink" aria-hidden="true"><span class="tall__light" style="--x:38;--w:22;--y:22;--i:0;--from:var(--glow-1);--to:var(--glow-2)"><i></i></span><i class="tall__panel" style="--x:38;--w:22;--y:22;--i:0"></i><span class="tall__light" style="--x:60;--w:33;--y:8;--i:1;--from:var(--glow-1);--to:var(--glow-3)"><i></i></span><i class="tall__panel" style="--x:60;--w:33;--y:8;--i:1"></i></div>
+      <h2 class="caps" id="cta-title"><span>Первый пилот</span> <span>через <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 3 недели</span></h2>
+      <div class="head__side">
+        <p>Начнём с разговора: полчаса, без обязательств</p>
+        <a class="button" href="/diff/kontakty/?usluga=ii">Обсудить проект</a>
+      </div>
+      <p class="rating"><span class="rating__mark" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><span><b>4,9</b> / 5 <span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><br>средняя оценка клиентов после релиза</span></p>
+    </section>
+    <section class="next" aria-label="Следующая услуга" data-color="yellow">
+      <a href="/diff/uslugi/audit/"><span class="label">Следующая услуга</span><span class="next__name">Аудит и ускорение</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__about">Студия разработки ПО. Ускоряем, запускаем, усиливаем и показываем разницу.</p>
+      <nav aria-label="Услуги в подвале">
+        <h2>Услуги</h2>
+        <ul><li><a href="/diff/uslugi/audit/">Аудит и ускорение</a></li><li><a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></li><li><a href="/diff/uslugi/komanda/">Команда в помощь</a></li><li><a href="/diff/uslugi/ii/">Данные и ИИ</a></li></ul>
+      </nav>
+      <nav aria-label="Разделы в подвале">
+        <h2>Разделы</h2>
+        <ul><li><a href="/diff/#kejsy">Кейсы</a></li><li><a href="/diff/#kak-rabotaem">Как работаем</a></li><li><a href="/diff/#otzyvy">Отзывы</a></li><li><a href="/diff/#voprosy">Вопросы</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__logo" aria-hidden="true"><svg class="visually-hidden" aria-hidden="true"><linearGradient id="footer-mark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9B99FF"/><stop offset=".45" stop-color="#D9B0E6"/><stop offset="1" stop-color="#FFC36A"/></linearGradient></svg><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span></p>
+      <a class="footer__write" href="/diff/kontakty/"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Написать нам</a>
+    </div>
+    <p class="footer__end">© 2026 DIFF</p>
+  </footer>
+  <dialog class="drawer" id="kejs-zont" aria-labelledby="kejs-zont-title" data-color="pink">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Зонт <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Страхование жилья</p><a class="drawer__close" href="#kejs" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-zont-title">«Зонт» разбирает заявление за две минуты вместо сорока</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--zont" data-version="after" role="img" aria-label="Новый экран «Зонта»: поля формы заполнены из бланка, спорная сумма ждёт проверки"><div class="ui__view">
+  <div class="z-new"><div class="z-new__bar"><b>Зонт</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Разобрано за 2 минуты</p><div><small>Номер полиса</small><span>44-1082-7<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Дата события</small><span>3 ноября 2026<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Заявитель</small><span>Ольга Миронова<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Что случилось</small><span>Залив соседями<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div class="is-odd"><small>Сумма ущерба</small><span>84 300 ₽<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8M10 15.500v.500"/></svg></span><em>Проверьте: цифра читается нечётко</em></div><div class="z-form__go"><u>Подтвердить</u></div></div>
+    </div>
+  </div></div></div></div><div class="compare__before"><div class="ui ui--zont" data-version="before" role="img" aria-label="Старая программа «Зонта»: слева бланк заявления, справа пустая форма для ручного ввода"><div class="ui__view">
+  <div class="z-old"><div class="z-old__bar"><b>Ввод заявлений</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Скан 14 из 63</p><div><small>Номер полиса*</small><span class="is-on"></span></div><div><small>Дата события*</small><span></span></div><div><small>Заявитель*</small><span></span></div><div><small>Что случилось*</small><span></span></div><div><small>Сумма ущерба*</small><span></span></div><div class="z-form__go"><u>Сохранить</u><u>Отмена</u></div></div>
+    </div>
+  </div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Разбор заявления</dt><dd><span>40 минут</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 2 минуты</dd></div><div><dt>Решение принимает</dt><dd>сотрудник</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Заявления приходят от руки и на разных бланках. Сотрудник перепечатывал их в программу и сверял с полисом.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Собрали тысячу старых заявлений и разметили верные ответы</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Научили модель находить поля и показывать, откуда они взяты</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Отправляем спорные места человеку</span></li></ul>
+        <h3>Итог</h3><p>Сотрудник проверяет готовое, а не перепечатывает. Решение о выплате остаётся за ним.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/ii/">Данные и ИИ</a></p><a class="button" href="/diff/kontakty/?usluga=ii">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

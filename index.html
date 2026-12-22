@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EDF1F4">
+  <!-- Разрешение на переход между страницами. Здесь, а не в стилях: страницу могут показать раньше, чем загрузятся стили -->
+  <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  
+  <title>DIFF — студия разработки ПО</title>
+  <meta name="description" content="Ускоряем медленные продукты, запускаем новые, усиливаем команды и ставим ИИ на рутину. Первый релиз через 4 недели.">
+  <link rel="canonical" href="https://dane-it.github.io/diff/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="DIFF — студия разработки ПО">
+  <meta property="og:description" content="Ускоряем медленные продукты, запускаем новые, усиливаем команды и ставим ИИ на рутину. Первый релиз через 4 недели.">
+  <meta property="og:url" content="https://dane-it.github.io/diff/">
+  <meta property="og:image" content="https://dane-it.github.io/diff/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/diff/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/diff/assets/geist-B3LM1Hgb.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Страницу услуги Chrome открывает заранее, пока курсор на полосе: фото успевает загрузиться до перехода -->
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".strip a, .next a, .services-menu a"},"eagerness":"moderate"}]}</script>
+  <script>
+    // До первой отрисовки: стили различают страницу со скриптами и без них, а первый экран — первый вход, переход внутри сайта и «Назад»
+    (() => {
+      const { documentElement: root, referrer } = document;
+      const { type } = performance.getEntriesByType('navigation')[0] ?? {};
+      root.dataset.js = '';
+      // Скрипт не загрузился — показываем страницу так же, как без JavaScript
+      addEventListener('error', ({ target }) => { if (target.tagName === 'SCRIPT') delete root.dataset.js; }, true);
+      if (type === 'back_forward') root.dataset.entry = 'back';
+      // Место на странице возвращает сам браузер, и с плавной прокруткой он катил бы её от начала. Плавность включит первое действие
+      if (type === 'back_forward' || type === 'reload') {
+        root.style.scrollBehavior = 'auto';
+        for (const act of ['pointerdown', 'keydown']) addEventListener(act, () => { root.style.scrollBehavior = ''; }, { once: true, capture: true });
+      }
+      if (type === 'navigate' && referrer.startsWith(location.origin + '/diff/')) root.dataset.entry = 'inside';
+
+      // Полоса, которая ведёт на новую страницу, на время перехода получает имя её первого экрана
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (!viewTransition || !activation) return;
+        const { pathname } = new URL(activation.entry.url);
+        const link = [...document.querySelectorAll('.strip[data-open] a, .next a')].find((a) => a.pathname === pathname);
+        const { top, bottom } = link?.getBoundingClientRect() ?? {};
+        const grows = bottom > 0 && top < innerHeight && activation.navigationType === 'push';
+        const named = [[document.querySelector('.intro'), 'none'], ...(grows ? [[link.parentElement, 'service'], [link, 'service-text']] : [])].filter(([element]) => element);
+        for (const [{ style }, name] of named) style.viewTransitionName = name;
+        viewTransition.finished.finally(() => { for (const [{ style }] of named) style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+  <script type="module" crossorigin src="/diff/assets/index-BeQIqFeN.js"></script>
+  <link rel="stylesheet" crossorigin href="/diff/assets/index-YU_ImzpR.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  
+  <header class="header">
+    <a class="header__logo" href="/diff/" aria-label="DIFF студия разработки ПО, на главную"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span> <span class="header__about">студия <br>разработки ПО</span></a>
+    <nav class="header__nav" aria-label="Разделы">
+      <ul>
+        <li><a href="#kejsy">Кейсы</a></li>
+        <li>
+          <button type="button" popovertarget="spisok-uslug">Услуги <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="services-menu" id="spisok-uslug" popover><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b><span>Найдём, что тормозит, и уберём</span></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b><span>От идеи до первого релиза</span></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b><span>Инженеры в ваш процесс</span></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b><span>Рутину делает модель, решает человек</span></a></li>
+          </ul></div>
+        </li>
+        <li><a href="#kak-rabotaem">Как работаем</a></li>
+        <li><a href="#otzyvy">Отзывы</a></li>
+        <li><a href="#voprosy">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="button header__cta" href="/diff/kontakty/">Обсудить проект</a>
+    <button class="header__open" type="button" data-open-menu>Меню</button>
+    <dialog class="menu" aria-label="Меню">
+      <div class="menu__top"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span><form method="dialog"><button>Закрыть</button></form></div>
+      <ul class="menu__main">
+        <li><a href="#kejsy">Кейсы</a></li>
+        <li><p>Услуги</p><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b></a></li>
+        </ul></li>
+        <li><a href="#kak-rabotaem">Как работаем</a></li>
+        <li><a href="#otzyvy">Отзывы</a></li>
+        <li><a href="#voprosy">Вопросы</a></li>
+      </ul>
+      <a class="button" href="/diff/kontakty/">Обсудить проект</a>
+    </dialog>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero__panels" aria-hidden="true"><i style="--x:-5.9;--y:38.8;--near:0.5;--i:0"></i><i style="--x:12.9;--y:28.9;--near:0.8;--i:1"></i><i style="--x:46;--y:40.9;--near:0.6;--i:2"></i><i style="--x:60.4;--y:32.9;--near:0.8;--i:3"></i><i style="--x:-20.3;--y:17.1;--near:1;--i:4"></i><i style="--x:-5.9;--y:9.1;--near:1;--i:5"></i><i style="--x:27.3;--y:21.3;--near:1;--i:6"></i><i style="--x:41.6;--y:12.9;--near:0.7;--i:7"></i><i style="--x:79.1;--y:26.7;--near:1;--i:8"></i></div>
+      <div class="hero__text">
+        <h1 id="hero-title"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>Разницу видно</span> <span>с первого релиза</span></h1>
+        <div class="hero__row">
+          <p class="hero__before">Продукт тормозит, а каждая правка ждёт неделями</p>
+          <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>
+          <p class="hero__after">Быстрый сервис, который можно обновлять каждый день</p>
+          <p class="hero__lead">Ускоряем медленные продукты, запускаем новые, усиливаем команды и ставим ИИ на рутину.</p>
+          <a class="button hero__cta" href="/diff/kontakty/">Обсудить проект</a>
+          <p class="hero__rating"><b>4,9</b> / 5 <span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><span class="hero__note">средняя оценка клиентов после релиза</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="clients" aria-labelledby="clients-title">
+      <h2 class="label" id="clients-title">Нам доверяют 40+ команд</h2>
+      <ul>
+        <li><svg viewBox="0 0 180 32" style="--w: 180" role="img" aria-label="Северпорт"><path transform="translate(0 0.0) scale(0.650)" fill-rule="evenodd" d="M20 2 38 16v8L20 11 2 24v-8zM20 18l18 13v7L20 26 2 38v-7z"/><path transform="translate(34.3 5.1)" d="M16 10.6Q15.8 12.3 14.8 13.5Q13.7 14.8 12.1 15.5Q10.4 16.2 8.4 16.2Q6.1 16.2 4.4 15.4Q2.6 14.5 1.7 13Q0.7 11.5 0.7 9.6Q0.7 7.6 1.7 6.1Q2.6 4.6 4.4 3.8Q6.1 3 8.4 3Q10.4 3 12.1 3.7Q13.7 4.4 14.8 5.6Q15.8 6.8 16 8.5H11.9Q11.7 7.3 10.7 6.7Q9.7 6 8.4 6Q7.3 6 6.5 6.4Q5.7 6.9 5.3 7.6Q4.8 8.4 4.8 9.6Q4.8 10.7 5.3 11.5Q5.7 12.3 6.5 12.7Q7.3 13.1 8.4 13.1Q9.8 13.1 10.7 12.4Q11.7 11.8 11.9 10.6ZM24.6 16.2Q22.4 16.2 20.6 15.4Q18.8 14.5 17.8 13Q16.8 11.5 16.8 9.5Q16.8 7.6 17.8 6.1Q18.7 4.6 20.4 3.8Q22.1 3 24.3 3Q26.5 3 28.1 3.9Q29.7 4.9 30.5 6.6Q31.4 8.4 31.4 10.8H20.1V8.2H29.1L27.7 9.1Q27.6 8.1 27.2 7.4Q26.7 6.7 26 6.3Q25.3 5.9 24.4 5.9Q23.3 5.9 22.5 6.3Q21.8 6.7 21.4 7.5Q20.9 8.2 20.9 9.2Q20.9 10.5 21.5 11.3Q22 12.2 23.1 12.7Q24.2 13.2 25.7 13.2Q27.1 13.2 28.5 12.8Q29.9 12.4 31.1 11.7V14.3Q29.8 15.2 28.1 15.7Q26.5 16.2 24.6 16.2ZM32.7 15.8 33.4 9.6 32.7 3.3H42.6Q44.4 3.3 45.5 4.1Q46.6 5 46.6 6.4Q46.6 7.8 45.5 8.7Q44.4 9.5 42.5 9.7L42.8 9Q45 9.1 46.2 9.9Q47.3 10.8 47.3 12.3Q47.3 13.9 46.1 14.9Q44.9 15.8 42.9 15.8ZM36.6 15 35 13.3H41.6Q42.4 13.3 42.8 12.9Q43.2 12.6 43.2 11.9Q43.2 11.3 42.8 11Q42.4 10.6 41.4 10.6H35.9V8.4H40.9Q41.7 8.4 42.1 8Q42.5 7.7 42.5 7.1Q42.5 6.6 42.1 6.2Q41.8 5.9 41 5.9H35.1L36.6 4.2L37.3 9.6ZM56.1 16.2Q53.8 16.2 52.1 15.4Q50.3 14.5 49.3 13Q48.3 11.5 48.3 9.5Q48.3 7.6 49.2 6.1Q50.2 4.6 51.9 3.8Q53.6 3 55.8 3Q58 3 59.6 3.9Q61.1 4.9 62 6.6Q62.9 8.4 62.9 10.8H51.6V8.2H60.6L59.1 9.1Q59.1 8.1 58.6 7.4Q58.2 6.7 57.5 6.3Q56.8 5.9 55.8 5.9Q54.8 5.9 54 6.3Q53.2 6.7 52.8 7.5Q52.4 8.2 52.4 9.2Q52.4 10.5 52.9 11.3Q53.5 12.2 54.6 12.7Q55.6 13.2 57.2 13.2Q58.6 13.2 60 12.8Q61.4 12.4 62.5 11.7V14.3Q61.3 15.2 59.6 15.7Q58 16.2 56.1 16.2ZM64.5 3.3H68.5V7.1L68.4 7.6V10.9L68.5 11.8V19.5H64.5ZM67.2 9.6Q67.5 7.6 68.4 6.1Q69.4 4.6 70.8 3.8Q72.2 3 74 3Q75.8 3 77.2 3.8Q78.6 4.6 79.4 6.1Q80.2 7.6 80.2 9.6Q80.2 11.5 79.4 13Q78.6 14.5 77.2 15.4Q75.8 16.2 74 16.2Q72.2 16.2 70.8 15.4Q69.4 14.5 68.5 13.1Q67.5 11.6 67.2 9.6ZM76 9.6Q76 8.6 75.6 7.8Q75.2 7 74.5 6.5Q73.7 6.1 72.8 6.1Q71.8 6.1 70.9 6.5Q70.1 7 69.4 7.8Q68.8 8.6 68.4 9.6Q68.8 10.6 69.4 11.4Q70.1 12.1 70.9 12.6Q71.8 13 72.8 13Q73.7 13 74.5 12.6Q75.2 12.1 75.6 11.4Q76 10.6 76 9.6ZM96.2 3.3V15.8H92.1V4.5L94 6.4H84L85.9 4.5V15.8H81.8V3.3ZM105.7 16.2Q103.4 16.2 101.6 15.4Q99.8 14.5 98.8 13Q97.8 11.5 97.8 9.6Q97.8 7.6 98.8 6.1Q99.8 4.6 101.6 3.8Q103.4 3 105.7 3Q108.1 3 109.9 3.8Q111.7 4.6 112.7 6.1Q113.7 7.6 113.7 9.6Q113.7 11.5 112.7 13Q111.7 14.5 109.9 15.4Q108.1 16.2 105.7 16.2ZM105.7 13.1Q106.9 13.1 107.8 12.7Q108.6 12.3 109.1 11.5Q109.5 10.7 109.5 9.6Q109.5 8.5 109.1 7.7Q108.6 6.9 107.8 6.4Q106.9 6 105.7 6Q104.6 6 103.7 6.4Q102.9 6.9 102.4 7.7Q101.9 8.5 101.9 9.6Q101.9 10.7 102.4 11.5Q102.9 12.3 103.7 12.7Q104.6 13.1 105.7 13.1ZM115.2 3.3H119.3V7.1L119.2 7.6V10.9L119.3 11.8V19.5H115.2ZM118 9.6Q118.3 7.6 119.2 6.1Q120.2 4.6 121.6 3.8Q123 3 124.7 3Q126.6 3 128 3.8Q129.4 4.6 130.2 6.1Q131 7.6 131 9.6Q131 11.5 130.2 13Q129.4 14.5 128 15.4Q126.6 16.2 124.7 16.2Q123 16.2 121.6 15.4Q120.2 14.5 119.3 13.1Q118.3 11.6 118 9.6ZM126.8 9.6Q126.8 8.6 126.4 7.8Q126 7 125.3 6.5Q124.5 6.1 123.6 6.1Q122.6 6.1 121.7 6.5Q120.9 7 120.2 7.8Q119.6 8.6 119.2 9.6Q119.6 10.6 120.2 11.4Q120.9 12.1 121.7 12.6Q122.6 13 123.6 13Q124.5 13 125.3 12.6Q126 12.1 126.4 11.4Q126.8 10.6 126.8 9.6ZM136.5 4.7H140.5V15.8H136.5ZM131.6 3.3H145.4V6.4H131.6Z"/></svg></li>
+        <li><svg viewBox="0 0 167 40" style="--w: 167" role="img" aria-label="Грядка"><path transform="translate(0 0.0) scale(0.850)" fill-rule="evenodd" d="M20 38V20C20 9 12 3 3 3c0 10 6 17 17 17M20 27c0-8 6-14 17-14 0 9-7 15-17 14"/><path transform="translate(44.9 4.8)" d="M2.7 24.5V0.2H19.4V5.1H5.4L8.6 1.6V24.5ZM26.8 31.1H21V7.1H26.8V12.6H25.6Q25.8 10.9 26.6 9.6Q27.4 8.2 28.8 7.4Q30.2 6.6 32.1 6.6Q34.4 6.6 36.4 7.8Q38.3 8.9 39.5 11Q40.7 13 40.7 15.8Q40.7 18.6 39.5 20.6Q38.3 22.7 36.4 23.9Q34.4 25 32.1 25Q29.9 25 28.4 24.1Q26.9 23.1 26.1 21.5Q25.3 19.9 25.3 18L26.6 17.4Q26.8 18.3 27.4 19Q27.9 19.6 28.7 20Q29.6 20.3 30.5 20.3Q31.8 20.3 32.8 19.8Q33.7 19.2 34.2 18.1Q34.7 17.1 34.7 15.8Q34.7 14.5 34.3 13.5Q33.8 12.4 32.9 11.9Q32 11.3 30.7 11.3Q29.6 11.3 28.7 11.8Q27.8 12.3 27.3 13.3Q26.8 14.3 26.8 15.7ZM53.5 24.5V7.8L57.2 11.2H50.2Q49.1 11.2 48.6 11.7Q48 12.2 48 13.1Q48 14 48.6 14.4Q49.2 14.9 50.3 14.9H55.3V18.6H49.3Q46.1 18.6 44.2 17.1Q42.4 15.6 42.4 12.9Q42.4 11.2 43.3 9.9Q44.2 8.6 45.8 7.9Q47.4 7.1 49.5 7.1H58.6V24.5ZM41.4 24.5 46.9 17.3H52.4L47.4 24.5ZM61.6 21.5V19.9H61.9Q62.7 19.9 63.1 19.7Q63.6 19.5 63.8 18.8Q64.1 18.1 64.2 16.7L65.1 7.1H79.5V20.7H73.9V7.9L77.9 11.7H66.2L70.5 7.9L69.6 17.1Q69.4 18.8 68.8 19.8Q68.2 20.7 67 21.1Q65.9 21.5 63.8 21.5ZM60.5 29.3V19.9H82.5V29.3H77.1V21.7L79.9 24.5H64L65.9 21.7V29.3ZM96 24.5 88.9 15.4H89.3L95.7 7.1H102.3L93.9 17.7L94.1 13.6L103 24.5ZM84.3 24.5V7.1H90V24.5ZM120.8 24.5H115.7V20.9L115.4 20.6V14.1Q115.4 12.5 114.4 11.7Q113.3 10.9 111.5 10.9Q110.2 10.9 108.9 11.4Q107.7 11.8 106.8 12.7L104.1 9.3Q105.4 8.1 107.5 7.3Q109.5 6.6 111.8 6.6Q114.5 6.6 116.5 7.4Q118.6 8.3 119.7 9.9Q120.8 11.6 120.8 14ZM110.3 25Q108.3 25 106.7 24.3Q105.2 23.6 104.3 22.3Q103.5 21 103.5 19.2Q103.5 17.5 104.5 16.2Q105.6 15 107.5 14.3Q109.5 13.6 112.2 13.6H115.9V17H112.5Q111 17 110.1 17.6Q109.3 18.1 109.3 19Q109.3 19.9 110 20.4Q110.7 20.9 111.8 20.9Q112.8 20.9 113.7 20.4Q114.6 19.9 115.1 19.1Q115.7 18.3 115.8 17.3L117.3 17.9Q117.3 20 116.4 21.6Q115.5 23.3 114 24.1Q112.4 25 110.3 25Z"/></svg></li>
+        <li><svg viewBox="0 0 128 42" style="--w: 128" role="img" aria-label="Причал"><path transform="translate(0.0 0.0)" d="M2.4 18.7V0.3H15.8V18.7H14V2H4.2V18.7ZM24.8 18.7V0.3H31.3Q34.3 0.3 36 1.7Q37.7 3.2 37.7 5.8Q37.7 7.5 37 8.7Q36.2 10 34.7 10.6Q33.3 11.3 31.3 11.3H26.6V18.7ZM26.6 9.6H31.3Q33.5 9.6 34.7 8.6Q35.9 7.6 35.9 5.8Q35.9 3.9 34.7 2.9Q33.5 2 31.3 2H26.6ZM59.8 18.7H58V2.2L48.2 18.7H45.6V0.3H47.4V17L57.3 0.3H59.8ZM79.6 18.7V9.4L80.3 10Q79.9 10.5 79 11.1Q78.2 11.7 76.9 12.1Q75.6 12.5 73.9 12.5Q71.9 12.5 70.6 11.9Q69.3 11.2 68.6 10Q67.9 8.7 67.9 6.9V0.3H69.7V6.8Q69.7 8.9 70.7 9.8Q71.8 10.8 74 10.8Q75.4 10.8 76.5 10.5Q77.6 10.2 78.4 9.7Q79.1 9.2 79.6 8.7V0.3H81.4V18.7ZM88.5 18.7 95.3 0.3H97.6L104.3 18.7H102.4L100.4 13.2H92.4L90.5 18.7ZM93 11.5H99.8L96.4 1.8ZM110.8 18.7V17H111.3Q111.8 17 112.2 16.8Q112.5 16.6 112.8 16.1Q113 15.6 113.1 14.7L114.4 0.3H125.4V18.7H123.7V2H116L114.7 14.9Q114.6 16.3 114.2 17.1Q113.9 18 113.2 18.3Q112.6 18.7 111.5 18.7ZM0 25.7h127.9v2.500H0zM10.2 27.7h2.500v8h-2.500zM46.0 27.7h2.500v8h-2.500zM81.8 27.7h2.500v8h-2.500zM115.1 27.7h2.500v8h-2.500z"/></svg></li>
+        <li><svg viewBox="0 0 120 38" style="--w: 120" role="img" aria-label="Зонт"><path transform="translate(0 0.0) scale(0.800)" fill-rule="evenodd" d="M2 21a18 18 0 0 1 36 0zM18 21h4v12a5.500 5.500 0 0 1-11 0h4a1.500 1.500 0 0 0 3 0z"/><path transform="translate(42.2 6.3)" d="M9.8 19.9Q7 19.9 4.9 19.2Q2.9 18.5 1.7 17.2Q0.5 15.9 0.5 14.1H6.4Q6.6 14.9 7.4 15.4Q8.3 15.8 9.8 15.8Q11.2 15.8 12 15.5Q12.7 15.1 12.7 14.4Q12.7 13.8 12.1 13.5Q11.4 13.2 9.9 13.2H7.3V10.1H9.8Q11.1 10.1 11.8 9.8Q12.4 9.4 12.4 8.9Q12.4 8.2 11.7 7.9Q11 7.6 9.8 7.6Q8.4 7.6 7.6 8Q6.8 8.4 6.7 9.2H0.8Q0.8 7.6 1.9 6.3Q3 5 5 4.3Q7.1 3.5 10 3.5Q12.6 3.5 14.5 4.1Q16.4 4.7 17.5 5.7Q18.6 6.7 18.6 8Q18.6 9 18 9.9Q17.4 10.8 15.9 11.3Q14.4 11.8 11.9 11.8V11.3Q15.4 11.2 17.2 12.1Q19 12.9 19 14.9Q19 16.3 17.9 17.4Q16.8 18.6 14.8 19.2Q12.7 19.9 9.8 19.9ZM29.5 19.9Q26.5 19.9 24.2 18.9Q22 17.9 20.7 16Q19.5 14.1 19.5 11.7Q19.5 9.2 20.7 7.4Q22 5.5 24.2 4.5Q26.5 3.5 29.5 3.5Q32.5 3.5 34.8 4.5Q37.1 5.5 38.3 7.4Q39.6 9.2 39.6 11.7Q39.6 14.2 38.3 16Q37.1 17.9 34.8 18.9Q32.5 19.9 29.5 19.9ZM29.5 15.4Q30.7 15.4 31.6 14.9Q32.4 14.5 32.9 13.7Q33.4 12.8 33.4 11.7Q33.4 10.5 32.9 9.7Q32.4 8.9 31.6 8.5Q30.7 8 29.5 8Q28.3 8 27.5 8.5Q26.6 8.9 26.1 9.7Q25.7 10.5 25.7 11.7Q25.7 12.9 26.1 13.7Q26.6 14.5 27.5 14.9Q28.3 15.4 29.5 15.4ZM40.7 4H46.9V19.4H40.7ZM53.4 4H59.6V19.4H53.4ZM44.2 9.2H55.7V13.8H44.2ZM66 6.1H72.2V19.4H66ZM60.3 4H77.9V8.6H60.3Z"/></svg></li>
+        <li><svg viewBox="0 0 120 48" style="--w: 120" role="img" aria-label="Тихий ход"><path transform="translate(0 0.0) scale(1.050)" fill-rule="evenodd" d="M8 2h24v36H8zM11 5v30h18V5zM20 10l6 8H14zM20 30l-6-8h12z"/><path transform="translate(55.4 0.1)" d="M5.2 17.3V6H0.6V4.3H11.6V6H7V17.3ZM23.9 4.3V17.3H22.2V7.2L15.1 17.3H13.6V4.3H15.3V14.3L22.4 4.3ZM25.6 17.3 30.6 10.7 25.7 4.3H27.8L31.7 9.4L35.5 4.3H37.6L32.7 10.7L37.7 17.3H35.6L31.7 12.1L27.7 17.3ZM49.7 4.3V17.3H48V7.2L40.9 17.3H39.4V4.3H41.1V14.3L48.2 4.3ZM58.2 2.8Q57.4 2.8 56.7 2.4Q55.9 1.9 55.5 1.2Q55.1 0.5 55.1 -0.3H56.6Q56.6 0.4 57.1 0.8Q57.5 1.3 58.2 1.3Q58.9 1.3 59.4 0.8Q59.8 0.4 59.8 -0.3H61.3Q61.3 0.5 60.9 1.2Q60.5 1.9 59.8 2.4Q59.1 2.8 58.2 2.8ZM63.1 4.3V17.3H61.4V7.2L54.3 17.3H52.8V4.3H54.5V14.3L61.7 4.3ZM0.2 41.8 5.3 35.2 0.4 28.8H2.5L6.3 33.9L10.2 28.8H12.3L7.3 35.2L12.4 41.8H10.3L6.3 36.6L2.4 41.8ZM19.5 42.1Q17.6 42.1 16.2 41.2Q14.8 40.4 14.1 38.8Q13.4 37.3 13.4 35.3Q13.4 33.2 14.1 31.7Q14.9 30.2 16.2 29.3Q17.6 28.4 19.5 28.4Q21.4 28.4 22.8 29.3Q24.2 30.2 24.9 31.7Q25.6 33.3 25.6 35.3Q25.6 37.3 24.9 38.8Q24.2 40.4 22.8 41.3Q21.4 42.1 19.5 42.1ZM19.5 40.4Q21.7 40.4 22.7 39Q23.8 37.6 23.8 35.3Q23.8 32.9 22.7 31.5Q21.6 30.1 19.5 30.1Q18.1 30.1 17.1 30.8Q16.2 31.4 15.7 32.6Q15.2 33.8 15.2 35.3Q15.2 37.6 16.3 39Q17.4 40.4 19.5 40.4ZM27.1 44.6V40.2Q28.2 40.2 28.7 39.5Q29.2 38.8 29.5 37.2Q29.7 36.2 29.8 35.1Q29.9 33.9 30 32.4Q30.1 30.8 30.2 28.8H38.8V40.2H40V44.6H38.3V41.8H28.8V44.6ZM30.1 40.2H37V30.3H31.8Q31.8 31.2 31.7 32.2Q31.7 33.3 31.6 34.3Q31.5 35.3 31.4 36.2Q31.2 37.1 31.1 37.8Q30.9 38.6 30.7 39.2Q30.5 39.8 30.1 40.2Z"/></svg></li>
+        <li><svg viewBox="0 0 95 38" style="--w: 95" role="img" aria-label="Сойка"><path transform="translate(0.0 0.0)" d="M15.8 24.3Q15.8 28 13.9 30Q12.1 32 8.6 32Q5.1 32 3.2 30Q1.4 28 1.4 24.3V8.3Q1.4 4.5 3.2 2.5Q5.1 0.5 8.6 0.5Q12.1 0.5 13.9 2.5Q15.8 4.5 15.8 8.3V11.3H11.2V8Q11.2 4.9 8.7 4.9Q6.2 4.9 6.2 8V24.6Q6.2 27.6 8.7 27.6Q11.2 27.6 11.2 24.6V20.2H15.8ZM27 0.5Q30.6 0.5 32.5 2.6Q34.4 4.6 34.4 8.3V24.3Q34.4 28 32.5 30Q30.6 32 27 32Q23.5 32 21.6 30Q19.7 28 19.7 24.3V8.3Q19.7 4.6 21.6 2.6Q23.5 0.5 27 0.5ZM27 27.6Q29.5 27.6 29.5 24.6V8Q29.5 4.9 27 4.9Q24.5 4.9 24.5 8V24.6Q24.5 27.6 27 27.6ZM51.7 -6Q51.7 -3.7 50.4 -2.4Q49.1 -1.1 46.6 -1.1Q44.1 -1.1 42.8 -2.4Q41.6 -3.7 41.5 -6H44.5Q44.6 -4.8 45.1 -4.4Q45.5 -4 46.6 -4Q47.6 -4 48.1 -4.4Q48.7 -4.8 48.8 -6ZM49.8 10V31.7H54.2V0.9H48.8L44.9 13.6L43.1 20.4V0.9H38.8V31.7H43.8L47.8 17.6ZM63.8 22.2V31.7H59V0.9H63.8V14.3L70.2 0.9H75L68.3 14.6L75 31.7H70L65.3 19.4ZM89.3 31.7 88.5 26.1H82.5L81.7 31.7H77.3L82.2 0.9H89.3L94.2 31.7ZM87.8 21.9 85.5 6.3 83.2 21.9Z"/></svg></li>
+        <li><svg viewBox="0 0 177 44" style="--w: 177" role="img" aria-label="Веретено"><path transform="translate(0 0.0) scale(0.950)" fill-rule="evenodd" d="M20 1l3 9c6 5 6 15 0 20l-3 9-3-9c-6-5-6-15 0-20z"/><path transform="translate(50.2 8.9)" d="M2.4 20.2V0.3H9.5Q13.1 0.3 15 1.6Q16.8 2.9 16.8 5.6Q16.8 6.9 16.2 7.9Q15.7 8.8 14.7 9.4Q13.7 9.9 12.3 9.9L12.2 9.8Q14.8 9.9 16.2 11.2Q17.6 12.5 17.6 14.7Q17.6 17.4 15.8 18.8Q14 20.2 10.6 20.2ZM5.4 17.4H10.5Q12.4 17.4 13.5 16.7Q14.5 15.9 14.5 14.4Q14.5 13 13.5 12.2Q12.4 11.4 10.5 11.4H5.4ZM5.4 8.8H9.5Q11.5 8.8 12.6 8Q13.7 7.2 13.7 5.9Q13.7 4.4 12.6 3.7Q11.6 3 9.5 3H5.4ZM26.5 20.5Q24.3 20.5 22.8 19.5Q21.2 18.6 20.3 16.8Q19.4 15.1 19.4 12.7Q19.4 10.4 20.3 8.6Q21.2 6.9 22.7 5.9Q24.3 4.9 26.4 4.9Q28.5 4.9 30 5.9Q31.5 6.8 32.4 8.6Q33.2 10.3 33.2 12.8V13.6H22.5Q22.7 15.8 23.7 16.8Q24.8 17.9 26.5 17.9Q27.9 17.9 28.7 17.3Q29.6 16.7 29.9 15.7L33 15.9Q32.4 18 30.7 19.2Q29 20.5 26.5 20.5ZM22.5 11.3H30.1Q30 9.3 29 8.4Q28 7.5 26.4 7.5Q24.8 7.5 23.8 8.4Q22.8 9.4 22.5 11.3ZM35.5 24.4V5.3H38.3L38.4 8.5L38.1 8.3Q38.6 6.6 39.9 5.8Q41.2 4.9 42.9 4.9Q45.1 4.9 46.5 6Q47.9 7.1 48.6 8.8Q49.3 10.6 49.3 12.7Q49.3 14.8 48.6 16.6Q47.9 18.3 46.5 19.4Q45.1 20.5 42.9 20.5Q41.8 20.5 40.8 20.1Q39.8 19.7 39.1 19Q38.4 18.3 38.2 17.3L38.5 17V24.4ZM42.4 17.9Q44.1 17.9 45.2 16.5Q46.2 15.2 46.2 12.7Q46.2 10.3 45.2 8.9Q44.1 7.5 42.4 7.5Q41.2 7.5 40.3 8.1Q39.5 8.7 39 9.8Q38.5 11 38.5 12.7Q38.5 14.4 39 15.6Q39.4 16.8 40.3 17.3Q41.2 17.9 42.4 17.9ZM57.7 20.5Q55.5 20.5 54 19.5Q52.4 18.6 51.5 16.8Q50.6 15.1 50.6 12.7Q50.6 10.4 51.5 8.6Q52.4 6.9 53.9 5.9Q55.5 4.9 57.6 4.9Q59.6 4.9 61.2 5.9Q62.7 6.8 63.6 8.6Q64.4 10.3 64.4 12.8V13.6H53.7Q53.9 15.8 54.9 16.8Q56 17.9 57.7 17.9Q59.1 17.9 59.9 17.3Q60.8 16.7 61.1 15.7L64.2 15.9Q63.6 18 61.9 19.2Q60.2 20.5 57.7 20.5ZM53.7 11.3H61.3Q61.1 9.3 60.1 8.4Q59.2 7.5 57.6 7.5Q56 7.5 55 8.4Q54 9.4 53.7 11.3ZM71 20.2V7.7H65.8V5.3H79.2V7.7H74V20.2ZM87.6 20.5Q85.4 20.5 83.8 19.5Q82.2 18.6 81.4 16.8Q80.5 15.1 80.5 12.7Q80.5 10.4 81.4 8.6Q82.2 6.9 83.8 5.9Q85.4 4.9 87.5 4.9Q89.5 4.9 91.1 5.9Q92.6 6.8 93.5 8.6Q94.3 10.3 94.3 12.8V13.6H83.6Q83.7 15.8 84.8 16.8Q85.8 17.9 87.6 17.9Q88.9 17.9 89.8 17.3Q90.7 16.7 91 15.7L94.1 15.9Q93.5 18 91.8 19.2Q90 20.5 87.6 20.5ZM83.6 11.3H91.2Q91 9.3 90 8.4Q89 7.5 87.5 7.5Q85.9 7.5 84.9 8.4Q83.9 9.4 83.6 11.3ZM96.6 20.2V5.3H99.6V20.2ZM106 20.2V5.3H108.9V20.2ZM98 13.6V11.1H107.7V13.6ZM118.3 20.5Q116.2 20.5 114.6 19.5Q113 18.6 112.1 16.8Q111.2 15.1 111.2 12.7Q111.2 10.3 112.1 8.6Q113 6.8 114.6 5.9Q116.2 4.9 118.3 4.9Q120.4 4.9 122 5.9Q123.6 6.8 124.5 8.6Q125.4 10.3 125.4 12.7Q125.4 15.1 124.5 16.8Q123.6 18.6 122 19.5Q120.4 20.5 118.3 20.5ZM118.3 17.9Q120.2 17.9 121.2 16.5Q122.3 15.2 122.3 12.7Q122.3 10.3 121.2 8.9Q120.2 7.5 118.3 7.5Q116.4 7.5 115.4 8.9Q114.3 10.3 114.3 12.7Q114.3 15.2 115.4 16.5Q116.4 17.9 118.3 17.9Z"/></svg></li>
+        <li><svg viewBox="0 0 142 42" style="--w: 142" role="img" aria-label="Дальний свет"><path transform="translate(0 0.0) scale(0.900)" fill-rule="evenodd" d="M18 6a14 14 0 0 0 0 28zM22 8h16v4H22zM22 18h16v4H22zM22 28h16v4H22z"/><path transform="translate(47.5 1.5)" d="M0.6 16V11.3Q1.2 11.3 1.6 11Q2.1 10.6 2.3 10.1Q2.6 9.5 2.8 8.8Q2.9 8 3 7.1Q3.1 6 3.2 4.9Q3.2 3.8 3.3 2.6Q3.4 1.4 3.5 -0L12.6 0V11.3H13.6V16H11V13.7H3.2V16ZM4.4 11.3H10V2.4L5.9 2.4Q5.8 3.3 5.7 4.1Q5.7 4.9 5.6 5.7Q5.6 6.5 5.5 7.5Q5.4 8.5 5.3 9.2Q5.2 9.8 5 10.3Q4.8 10.8 4.4 11.3ZM14.6 13.7 18.8 0H22.6L26.8 13.7H24.1L20.4 1.6H20.9L17.2 13.7ZM17.1 10.8V8.4H24.3V10.8ZM27.4 13.7V11.5Q27.8 11.6 28.1 11.5Q28.4 11.4 28.6 11.1Q28.8 10.8 29 10.3Q29.2 9.8 29.3 9Q29.5 7.9 29.7 6.5Q29.8 5.2 29.9 4Q30 2.7 30.1 1.7Q30.2 0.6 30.2 0H39.5V13.7H36.9V2.4H32.6Q32.5 2.9 32.5 3.8Q32.4 4.7 32.3 5.7Q32.2 6.7 32 7.8Q31.9 8.9 31.7 10Q31.5 11 31.2 11.8Q30.9 12.6 30.4 13.1Q30 13.6 29.2 13.7Q28.5 13.9 27.4 13.7ZM42 13.7V0H44.6V4.6H47.7Q47.9 4.6 48.3 4.7Q48.6 4.7 48.9 4.7Q50.1 4.9 50.9 5.5Q51.7 6.1 52 7.1Q52.4 8 52.4 9.2Q52.4 10.3 52.1 11.2Q51.7 12.2 50.9 12.8Q50.1 13.4 48.9 13.6Q48.6 13.6 48.3 13.7Q47.9 13.7 47.7 13.7ZM44.6 11.3H47.6Q47.8 11.3 48.1 11.2Q48.3 11.2 48.5 11.2Q49 11 49.3 10.7Q49.6 10.4 49.7 9.9Q49.8 9.5 49.8 9.2Q49.8 8.8 49.7 8.4Q49.6 8 49.3 7.6Q49 7.3 48.5 7.1Q48.3 7.1 48.1 7.1Q47.8 7 47.6 7H44.6ZM54.3 13.7V0H56.9V5.6H63V0H65.6V13.7H63V8H56.9V13.7ZM79.3 13.7H76.6V4.6L70.7 13.7H68.1V0H70.7V9.1L76.6 0H79.3ZM81.7 13.7V0H84.4V9.1L90.3 0H92.9V13.7H90.3V4.6L84.4 13.7ZM87.3 -1.1Q86.4 -1.1 85.8 -1.5Q85.1 -2 84.7 -2.6Q84.3 -3.3 84.3 -4.2H86.3Q86.3 -3.7 86.6 -3.4Q86.9 -3.1 87.3 -3.1Q87.7 -3.1 88 -3.4Q88.3 -3.7 88.3 -4.2H90.3Q90.3 -3.3 89.9 -2.6Q89.5 -2 88.8 -1.5Q88.1 -1.1 87.3 -1.1ZM7.2 33.3Q5.1 33.3 3.7 32.5Q2.2 31.6 1.4 30Q0.6 28.3 0.6 26.2Q0.6 24.1 1.4 22.5Q2.2 20.9 3.7 20Q5.1 19.1 7.2 19.1Q9.6 19.1 11.2 20.3Q12.8 21.4 13.4 23.4L10.8 24.1Q10.4 22.9 9.5 22.2Q8.6 21.5 7.2 21.5Q5.9 21.5 5 22.1Q4.2 22.7 3.7 23.7Q3.3 24.8 3.3 26.2Q3.3 27.6 3.7 28.7Q4.2 29.8 5 30.3Q5.9 30.9 7.2 30.9Q8.6 30.9 9.5 30.2Q10.4 29.5 10.8 28.3L13.4 29Q12.8 31 11.2 32.2Q9.6 33.3 7.2 33.3ZM15.3 33.1V19.4H20.8Q22.2 19.4 23.2 20Q24.1 20.5 24.5 21.4Q24.9 22.3 24.9 23.2Q24.9 24.4 24.4 25.1Q23.9 25.9 23 26.1V25.7Q24.2 25.9 24.9 26.9Q25.5 27.8 25.5 28.9Q25.5 30.1 25.1 31.1Q24.6 32 23.7 32.5Q22.8 33.1 21.4 33.1ZM17.9 30.6H21.1Q21.6 30.6 22 30.4Q22.4 30.2 22.7 29.8Q22.9 29.4 22.9 28.8Q22.9 28.3 22.7 28Q22.5 27.6 22.1 27.4Q21.7 27.1 21.1 27.1H17.9ZM17.9 24.7H20.7Q21.2 24.7 21.5 24.6Q21.9 24.4 22.1 24.1Q22.3 23.8 22.3 23.3Q22.3 22.6 21.9 22.2Q21.5 21.8 20.7 21.8H17.9ZM27.2 33.1V19.4H36.2V21.8H29.8V24.7H35V27.1H29.8V30.6H36.2V33.1ZM41.4 33.1V21.8H37.1V19.4H48.3V21.8H44V33.1Z"/></svg></li>
+        <li><svg viewBox="0 0 170 40" style="--w: 170" role="img" aria-label="Стрекоза"><path transform="translate(0 0.0) scale(0.850)" fill-rule="evenodd" d="M18.500 8h3l-.500 30h-2zM20 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM18 14C10 5 3 7 1 12c5 5 11 5 17 2zM22 14c8-9 15-7 17-2-5 5-11 5-17 2zM18 17c-9-1-13 4-12 9 6 0 10-3 12-9zM22 17c9-1 13 4 12 9-6 0-10-3-12-9z"/><path transform="translate(44.9 6.6)" d="M13.2 17.2 14.7 18.6Q13.7 19.9 12.3 20.6Q10.8 21.3 8.9 21.3Q6.7 21.3 5 20.4Q3.3 19.4 2.3 17.7Q1.4 15.9 1.4 13.7Q1.4 11.5 2.3 9.8Q3.3 8.1 5 7.1Q6.7 6.1 8.9 6.1Q10.8 6.1 12.3 6.9Q13.7 7.6 14.7 8.9L13.2 10.3Q12.5 9.3 11.5 8.7Q10.4 8 8.9 8Q7.3 8 6.1 8.8Q5 9.5 4.3 10.8Q3.6 12.1 3.6 13.7Q3.6 15.4 4.3 16.7Q5 18 6.1 18.7Q7.3 19.5 8.9 19.5Q10.4 19.5 11.5 18.8Q12.5 18.2 13.2 17.2ZM21.3 20.9V7.2H23.4V20.9ZM16 8.4V6.6H28.7V8.4ZM33.3 26.5H31.1V6.6H33.3V10.9H32.7Q33 9.5 33.9 8.4Q34.8 7.4 36.1 6.8Q37.4 6.1 38.9 6.1Q41 6.1 42.7 7.1Q44.3 8.1 45.2 9.9Q46.1 11.6 46.1 13.7Q46.1 15.9 45.2 17.7Q44.2 19.4 42.6 20.4Q40.9 21.3 38.7 21.3Q36.8 21.3 35.3 20.5Q33.9 19.7 33.1 18.4Q32.4 17 32.6 15.3L33 14.7Q33.1 16.1 33.9 17.2Q34.6 18.2 35.8 18.9Q37.1 19.5 38.5 19.5Q40.1 19.5 41.3 18.7Q42.5 18 43.2 16.7Q43.8 15.4 43.8 13.7Q43.8 12.1 43.2 10.8Q42.5 9.5 41.4 8.8Q40.2 8 38.7 8Q37.1 8 35.9 8.8Q34.7 9.6 34 11Q33.3 12.4 33.3 14.2ZM61 16.8 62.5 18.2Q61.4 19.7 59.8 20.5Q58.2 21.3 56.1 21.3Q53.9 21.3 52.1 20.4Q50.3 19.4 49.3 17.7Q48.3 15.9 48.3 13.7Q48.3 11.5 49.2 9.8Q50.2 8.1 51.9 7.1Q53.6 6.1 55.8 6.1Q57.9 6.1 59.5 7.1Q61.1 8.1 62 9.8Q63 11.5 63 13.7V13.8H60.8V13.7Q60.8 12 60.1 10.7Q59.5 9.5 58.3 8.7Q57.2 8 55.8 8Q54.2 8 53 8.8Q51.9 9.5 51.2 10.8Q50.5 12 50.5 13.7Q50.5 15.4 51.2 16.7Q52 18 53.2 18.7Q54.5 19.5 56.1 19.5Q59.2 19.5 61 16.8ZM63 14.5H50.1V12.7H62.5L63 13.7ZM75.7 20.9 67.5 13.5H67.7L75.2 6.6H78.2L70.3 13.7L69.6 12.7L78.9 20.9ZM66.1 20.9V6.6H68.2V20.9ZM87.6 21.3Q85.4 21.3 83.7 20.4Q82 19.4 81 17.7Q80.1 15.9 80.1 13.7Q80.1 11.5 81 9.8Q82 8.1 83.7 7.1Q85.4 6.1 87.6 6.1Q89.8 6.1 91.5 7.1Q93.2 8.1 94.2 9.8Q95.1 11.5 95.1 13.7Q95.1 15.9 94.2 17.7Q93.2 19.4 91.5 20.4Q89.8 21.3 87.6 21.3ZM87.6 19.5Q89.2 19.5 90.4 18.7Q91.6 18 92.2 16.7Q92.9 15.4 92.9 13.7Q92.9 12.1 92.2 10.8Q91.6 9.5 90.4 8.8Q89.2 8 87.6 8Q86 8 84.9 8.8Q83.7 9.5 83 10.8Q82.3 12.1 82.3 13.7Q82.3 15.4 83 16.7Q83.7 18 84.9 18.7Q86 19.5 87.6 19.5ZM102.8 21.4Q101.1 21.4 99.3 20.7Q97.6 20.1 96.5 18.8L97.9 17.5Q99.8 19.5 102.8 19.5Q104.7 19.5 105.8 18.7Q107 18 107 16.7Q107 14.4 103.2 14.4H100.2V12.6H103.2Q104.8 12.6 105.7 12Q106.5 11.5 106.5 10.4Q106.5 9.3 105.5 8.7Q104.5 8 102.8 8Q100 8 98.2 10.1L96.8 8.6Q99.1 6.1 102.8 6.1Q104.5 6.1 105.8 6.7Q107.2 7.2 108 8.1Q108.7 9 108.7 10.2Q108.7 11.4 108 12.3Q107.3 13.1 105.9 13.5L105.9 13.3Q107.5 13.6 108.3 14.6Q109.2 15.5 109.2 16.9Q109.2 18.2 108.3 19.2Q107.5 20.2 106.1 20.8Q104.6 21.4 102.8 21.4ZM123.7 20.9H121.6V18.1L121.6 17.3V11.9Q121.6 10.1 120.4 9.1Q119.2 8 117.3 8Q115.9 8 114.7 8.6Q113.6 9.2 112.7 10.3L111.2 8.8Q112.4 7.5 113.9 6.8Q115.4 6.1 117.3 6.1Q119.2 6.1 120.6 6.9Q122.1 7.6 122.9 8.8Q123.7 10.1 123.7 11.9ZM116.1 21.3Q114.5 21.3 113.3 20.7Q112.1 20.2 111.4 19.1Q110.7 18.1 110.7 16.8Q110.7 15.3 111.5 14.3Q112.4 13.2 113.8 12.6Q115.3 12.1 117.2 12.1H121.9V13.8H117.5Q115.5 13.8 114.2 14.5Q112.9 15.3 112.9 16.8Q112.9 18 113.9 18.8Q114.8 19.5 116.4 19.5Q117.9 19.5 119.1 19Q120.3 18.4 121.1 17.3Q121.8 16.2 121.9 14.8L122.8 15.3Q122.8 17.1 121.9 18.4Q121.1 19.8 119.6 20.6Q118.1 21.3 116.1 21.3Z"/></svg></li>
+        <li><svg viewBox="0 0 147 36" style="--w: 147" role="img" aria-label="Ночник"><path transform="translate(0 0.0) scale(0.750)" fill-rule="evenodd" d="M25 3a17 17 0 1 0 12 24A15 15 0 0 1 25 3z"/><path transform="translate(39.6 3.5)" d="M2.2 23V5.8H6.1V12.6H13.8V5.8H17.7V23H13.8V16.2H6.1V23ZM28.4 23.5Q25.8 23.5 23.8 22.4Q21.9 21.2 20.8 19.1Q19.8 17.1 19.8 14.4Q19.8 11.7 20.8 9.6Q21.9 7.6 23.9 6.4Q25.8 5.3 28.4 5.3Q31 5.3 32.9 6.4Q34.8 7.6 35.9 9.7Q37 11.7 37 14.4Q37 17.1 35.9 19.1Q34.8 21.2 32.9 22.4Q30.9 23.5 28.4 23.5ZM28.4 19.9Q30.6 19.9 31.8 18.4Q32.9 16.8 32.9 14.4Q32.9 11.9 31.8 10.4Q30.6 8.9 28.4 8.9Q26.8 8.9 25.8 9.6Q24.8 10.3 24.3 11.5Q23.8 12.8 23.8 14.4Q23.8 16.9 25 18.4Q26.1 19.9 28.4 19.9ZM49.1 23V17.2Q48.2 17.7 47.1 17.9Q45.9 18.2 44.7 18.2Q42 18.2 40.4 17Q38.8 15.8 38.4 13.5Q38.2 12.9 38.2 12.1Q38.1 11.4 38.1 10.8Q38.1 10.3 38.1 10V5.8H42V10Q42 10.3 42 11Q42.1 11.7 42.2 12.3Q42.5 13.6 43.3 14.2Q44.1 14.8 45.6 14.8Q46.7 14.8 47.6 14.5Q48.5 14.2 49.1 13.7V5.8H53V23ZM56 23V5.8H59.9V12.6H67.6V5.8H71.5V23H67.6V16.2H59.9V23ZM89.5 5.8V23H85.8V11.8L77.6 23H74.5V5.8H78.2V16.8L86.4 5.8ZM92.5 23 92.5 5.8H96.4V14.1L102.8 5.8H107.6L100.9 14.4L108.1 23H103L96.4 14.7V23Z"/></svg></li>
+      </ul>
+    </section>
+    <section class="phrase" aria-label="Чем занимаемся">
+      <p class="phrase__text"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span class="word">Помогаем</span> <span class="word">компаниям</span> <span class="phrase__link" data-color="blue"><a href="/diff/uslugi/razrabotka/"><span class="word">запускать</span></a> <span class="frame chip" data-panels="2" style="--ratio: 0.8"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l7-7zM13 5v14l7-7z"/></svg></span></span> <span class="word">новые</span> <span class="word">продукты,</span> <span class="phrase__link" data-color="yellow"><a href="/diff/uslugi/audit/"><span class="word">обновлять</span></a> <span class="frame chip" data-panels="2" style="--ratio: 0.8"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6M12 20V9M18 20V4"/></svg></span></span> <span class="word">старые</span> <span class="word">системы,</span> <span class="phrase__link" data-color="violet"><a href="/diff/uslugi/komanda/"><span class="word">усиливать</span></a> <span class="frame chip" data-panels="2" style="--ratio: 0.8"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 4.500a3.500 3.500 0 0 1 0 6M18 14.200a4 4 0 0 1 3 3.800v2"/></svg></span></span> <span class="word">команды</span> <span class="word">и</span> <span class="phrase__link" data-color="pink"><a href="/diff/uslugi/ii/"><span class="word">внедрять ИИ</span></a> <span class="frame chip" data-panels="2" style="--ratio: 0.8"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></span></span> <span class="word">без</span> <span class="word">остановки</span> <span class="word">бизнеса</span> </p>
+    </section>
+    <section class="section section--paper services" id="uslugi" aria-labelledby="uslugi-title">
+      <div class="head"><h2 id="uslugi-title">Чем поможем</h2><p class="label">Четыре услуги</p></div>
+      <ul class="strips">
+        <li class="strip" data-color="yellow" style="--i:0" data-open>
+          <a href="/diff/uslugi/audit/">
+            <span class="strip__bar label" aria-hidden="true">Аудит и ускорение</span>
+            <h3><span>01</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Аудит и ускорение</h3>
+            <p>Находим, почему продукт тормозит, и составляем план: что исправить сразу, что позже и сколько это стоит.</p>
+            <span class="strip__go"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+          </a>
+        </li>
+        <li class="strip" data-color="blue" style="--i:1">
+          <a href="/diff/uslugi/razrabotka/">
+            <span class="strip__bar label" aria-hidden="true">Разработка под ключ</span>
+            <h3><span>02</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Разработка под ключ</h3>
+            <p>Доводим идею до работающего сервиса. Сначала запускаем главное, потом выпускаем новую версию каждую неделю.</p>
+            <span class="strip__go"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+          </a>
+        </li>
+        <li class="strip" data-color="violet" style="--i:2">
+          <a href="/diff/uslugi/komanda/">
+            <span class="strip__bar label" aria-hidden="true">Команда в помощь</span>
+            <h3><span>03</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Команда в помощь</h3>
+            <p>Подключаем инженеров к вашей команде. Они работают по вашим правилам, а за людей и замены отвечаем мы.</p>
+            <span class="strip__go"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+          </a>
+        </li>
+        <li class="strip" data-color="pink" style="--i:3">
+          <a href="/diff/uslugi/ii/">
+            <span class="strip__bar label" aria-hidden="true">Данные и ИИ</span>
+            <h3><span>04</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Данные и ИИ</h3>
+            <p>Отдаём модели разбор заявлений, писем и документов. Человек проверяет результат и принимает решение.</p>
+            <span class="strip__go"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="section section--paper cases" id="kejsy" aria-labelledby="kejsy-title">
+      <div class="head">
+        <h2 id="kejsy-title">Разница, которую можно измерить</h2>
+        <div class="head__side"><p>Четыре продукта до и после. Внутри каждого кейса старый и новый экран можно сравнить самому</p><a class="button" href="/diff/kontakty/">Обсудить похожую задачу</a></div>
+      </div>
+      <div class="cases__grid">
+        <div class="cases__col">
+        <article class="case case--small" data-color="blue">
+          <a href="#kejs-prichal">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="2"><div class="ui ui--prichal" data-version="after" role="img" aria-label="Карточка брони в сервисе «Причал»: дом у озера, 14–17 июля, итого 40 000 рублей"><div class="ui__view">
+  <div class="p-book">
+    <div class="p-book__photo"><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="(max-width: 767px) 92vw, 640px" width="720" height="540" alt="" loading="lazy"><div><b>Дом у озера</b><span>6 гостей, баня, свой причал</span></div></div>
+    <div class="p-book__body">
+      <div class="p-cal"><p><b>14–17 июля</b><span>июль 2026</span></p><div class="p-cal__grid"><small>пн</small><small>вт</small><small>ср</small><small>чт</small><small>пт</small><small>сб</small><small>вс</small><span></span><span></span><span>1</span><span>2</span><span>3</span><span class="is-busy">4</span><span class="is-busy">5</span><span class="is-busy">6</span><span class="is-busy">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="is-on is-first">14</span><span class="is-on">15</span><span class="is-on">16</span><span class="is-on is-last">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="is-busy">24</span><span class="is-busy">25</span><span class="is-busy">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
+      <div class="p-sum">
+        <p><span>3 ночи × 12 000 ₽</span><b>36 000 ₽</b></p>
+        <p class="p-sum__boat"><img src="/diff/img/ui/prichal-boat-720.webp" srcset="/diff/img/ui/prichal-boat-320.webp 320w, /diff/img/ui/prichal-boat-720.webp 720w" sizes="60px" width="720" height="540" alt="" loading="lazy"><span>Лодка на все дни</span><b>4 000 ₽</b></p>
+        <p class="p-sum__all"><span>Итого</span><b>40 000 ₽</b></p>
+        <div class="p-sum__go">Оплатить</div>
+      </div>
+    </div>
+  </div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>Бронь домов «Причала»</span> переехала из переписки в сервис за 14 недель</h3>
+              <p class="case__client label">Причал</p>
+            </div>
+          </a>
+        </article>
+        <article class="case case--big" data-color="violet">
+          <a href="#kejs-severport">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="3"><div class="ui ui--severport" data-version="after" role="img" aria-label="Новая панель рейсов «Северпорта»: опаздывающие суда сверху, у каждого виден путь"><div class="ui__view">
+  <div class="s-new">
+    <div class="s-new__bar"><b>Северпорт</b></div>
+    <div class="s-new__sums"><div class="is-late"><b>2</b>опаздывают</div><div><b>3</b>идут по плану</div><div><b>1</b>на погрузке</div></div>
+    <div class="s-new__list">
+  <div class="s-trip is-late"><b>Онега</b><small>СП-214</small>
+    <div class="s-trip__way" style="--way: 71%"><span>Архангельск</span><span>Мурманск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>+6 ч</em><time>14.07 18:00</time></div>
+  <div class="s-trip is-late"><b>Двина</b><small>СП-207</small>
+    <div class="s-trip__way" style="--way: 35%"><span>Мурманск</span><span>Дудинка</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>+2 ч</em><time>15.07 14:00</time></div>
+  <div class="s-trip"><b>Печора</b><small>СП-211</small>
+    <div class="s-trip__way" style="--way: 62%"><span>Архангельск</span><span>Нарьян-Мар</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>14.07 21:00</time></div>
+  <div class="s-trip"><b>Мезень</b><small>СП-216</small>
+    <div class="s-trip__way" style="--way: 48%"><span>Сабетта</span><span>Мурманск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>15.07 09:30</time></div>
+  <div class="s-trip"><b>Варзуга</b><small>СП-219</small>
+    <div class="s-trip__way" style="--way: 4%"><span>Кандалакша</span><span>Архангельск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>Погрузка</em><time>16.07 07:00</time></div>
+  <div class="s-trip"><b>Кулой</b><small>СП-220</small>
+    <div class="s-trip__way" style="--way: 18%"><span>Мурманск</span><span>Певек</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>19.07 12:00</time></div></div>
+  </div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>«Северпорт» выпускает</span> три релиза в неделю вместо одного в месяц</h3>
+              <p class="case__client label">Северпорт</p>
+            </div>
+          </a>
+        </article>
+        </div>
+        <div class="cases__col">
+        <article class="case case--big" data-color="yellow">
+          <a href="#kejs-gryadka">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="3"><div class="ui ui--gryadka" data-version="cover" role="img" aria-label="Приложение «Грядка» на двух телефонах: каталог и карточка сыра"><div class="ui__view"><div class="g-phone "><div><div class="g-status"><b>9:41</b><i></i></div>
+  <div class="g-new">
+    <div class="g-new__bar"><b>Грядка</b><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12zM13.500 13.500 18 18"/></svg></div>
+    <div class="g-new__tabs"><b>Всё</b><span>Овощи</span><span>Хлеб</span><span>Сыры</span></div>
+    <div class="g-new__big"><img src="/diff/img/ui/food-tomatoes-720.webp" srcset="/diff/img/ui/food-tomatoes-320.webp 320w, /diff/img/ui/food-tomatoes-720.webp 720w" sizes="340px" width="720" height="720" alt="" loading="lazy"><div><b>Томаты</b><span>1 кг, ферма «Заречье»</span></div><div class="g-new__buy"><b>320 ₽</b><u>В корзину</u></div></div>
+    <div class="g-new__pair"><div><img src="/diff/img/ui/food-bread-720.webp" srcset="/diff/img/ui/food-bread-320.webp 320w, /diff/img/ui/food-bread-720.webp 720w" sizes="170px" width="720" height="720" alt="" loading="lazy"><b>Хлеб на закваске</b><span>600 г</span><div><b>240 ₽</b><u>+</u></div></div><div><img src="/diff/img/ui/food-cheese-720.webp" srcset="/diff/img/ui/food-cheese-320.webp 320w, /diff/img/ui/food-cheese-720.webp 720w" sizes="170px" width="720" height="720" alt="" loading="lazy"><b>Сыр фермерский</b><span>500 г</span><div><b>890 ₽</b><u>+</u></div></div></div>
+  </div></div></div><div class="g-phone g-phone--second"><div>
+  <div class="g-card">
+    <img src="/diff/img/ui/food-cheese-720.webp" srcset="/diff/img/ui/food-cheese-320.webp 320w, /diff/img/ui/food-cheese-720.webp 720w" sizes="340px" width="720" height="720" alt="" loading="lazy"><div class="g-status"><b>9:41</b><i></i></div>
+    <div class="g-card__body"><b>Сыр фермерский</b><span>Зрел полгода, привезём сегодня</span>
+      <div class="g-card__facts"><span><b>500 г</b>вес</span><span><b>«Заречье»</b>ферма</span><span><b>42 км</b>до вас</span></div>
+      <div class="g-card__count"><u>−</u><b>1</b><u>+</u><strong>890 ₽</strong></div>
+      <div class="g-card__go">В корзину</div>
+    </div>
+  </div></div></div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>Каталог «Грядки» открывается</span> в семь раз быстрее</h3>
+              <p class="case__client label">Грядка</p>
+            </div>
+          </a>
+        </article>
+        <article class="case case--small" data-color="pink">
+          <a href="#kejs-zont">
+            <div aria-hidden="true"><div class="frame case__frame" data-panels="2"><div class="ui ui--zont" data-version="after" role="img" aria-label="Новый экран «Зонта»: поля формы заполнены из бланка, спорная сумма ждёт проверки"><div class="ui__view">
+  <div class="z-new"><div class="z-new__bar"><b>Зонт</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Разобрано за 2 минуты</p><div><small>Номер полиса</small><span>44-1082-7<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Дата события</small><span>3 ноября 2026<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Заявитель</small><span>Ольга Миронова<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Что случилось</small><span>Залив соседями<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div class="is-odd"><small>Сумма ущерба</small><span>84 300 ₽<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8M10 15.500v.500"/></svg></span><em>Проверьте: цифра читается нечётко</em></div><div class="z-form__go"><u>Подтвердить</u></div></div>
+    </div>
+  </div></div></div></div></div>
+            <div class="case__text">
+              <h3><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> <span>«Зонт» разбирает заявление</span> за две минуты вместо сорока</h3>
+              <p class="case__client label">Зонт</p>
+            </div>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="quote" data-color="yellow" aria-label="Отзыв «Грядки»">
+      <div class="quote__photo"><div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/voronov-960.webp" srcset="/diff/img/people/voronov-480.webp 480w, /diff/img/people/voronov-960.webp 960w" sizes="(max-width: 767px) 70vw, 30vw" width="960" height="1324" alt="Илья Воронов" loading="lazy"></div></div>
+      <figure class="quote__side">
+        <blockquote><p>«За две недели нашли то, что мы искали полгода»</p></blockquote>
+        <figcaption>
+          <p class="label">Аудит «Грядки»</p>
+          <div><p>Илья Воронов, технический директор «Грядки». Каталог открывался шесть секунд, теперь меньше одной.</p>
+          <a class="button" href="/diff/kontakty/?usluga=audit">Рассказать о проекте</a></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="process" id="kak-rabotaem" aria-labelledby="process-title" style="--steps: 6">
+      <div class="process__stage">
+      <div class="head">
+        <h2 id="process-title">Шесть шагов до релиза</h2>
+        <div class="head__side"><p>После каждого у вас остаётся готовый результат</p><a class="button button--light" href="/diff/kontakty/">Обсудить проект</a></div>
+      </div>
+        <ol class="steps">
+          <li class="step" style="--i: 0"><h3><span>01</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>Разбор</h3><p>Разбираемся, что мешает и сколько это стоит бизнесу. У вас остаётся описание задачи на одной странице.</p></li>
+          <li class="step" style="--i: 1"><h3><span>02</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>План</h3><p>Делим работу на недели. Вы видите срок, цену и состав первой версии.</p></li>
+          <li class="step" style="--i: 2"><h3><span>03</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>Прототип</h3><p>Собираем экраны, по которым можно пройти. Правки на этом шаге почти ничего не стоят.</p></li>
+          <li class="step" style="--i: 3"><h3><span>04</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>Разработка</h3><p>Каждую неделю показываем готовое. Вы пробуете живой сервис, а не читаете отчёт.</p></li>
+          <li class="step" style="--i: 4"><h3><span>05</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>Проверка</h3><p>Проверяем на телефонах, слабом интернете и под нагрузкой. Вы получаете список найденного и исправленного.</p></li>
+          <li class="step" style="--i: 5"><h3><span>06</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg>Релиз</h3><p>Запускаем и месяц остаёмся рядом. Код, доступы и документация у вас.</p></li>
+        </ol>
+        <div class="stack" aria-hidden="true"><div><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i><i style="--k: 3"></i><i style="--k: 4"></i><i style="--k: 5"></i><b></b></div></div>
+      </div>
+    </section>
+    <section class="section reviews" id="otzyvy" aria-labelledby="otzyvy-title">
+      <div class="head">
+        <h2 id="otzyvy-title">Клиенты о нас</h2>
+        <div class="head__side"><p>Говорят те, кто работал с нами каждую неделю</p><div class="reviews__arrows"><button type="button" data-turn="-1" aria-label="Предыдущие отзывы" aria-controls="reviews-row" disabled><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></button><button type="button" data-turn="1" aria-label="Следующие отзывы" aria-controls="reviews-row"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></button></div></div>
+      </div>
+      <ul class="reviews__row" id="reviews-row" tabindex="0" aria-label="Отзывы">
+        <li>
+          <figure class="review">
+            <div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/lebedeva-960.webp" srcset="/diff/img/people/lebedeva-480.webp 480w, /diff/img/people/lebedeva-960.webp 960w" sizes="(max-width: 767px) 60vw, 18vw" width="960" height="1324" alt="Анна Лебедева" loading="lazy"></div>
+            <figcaption><b>Анна Лебедева</b><br>основательница</figcaption>
+            <blockquote><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> «Каждую неделю показывали готовое. Через месяц пришла первая оплата.»</p></blockquote>
+            <p class="label">Причал</p>
+          </figure>
+        </li>
+        <li>
+          <figure class="review">
+            <div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/gromov-960.webp" srcset="/diff/img/people/gromov-480.webp 480w, /diff/img/people/gromov-960.webp 960w" sizes="(max-width: 767px) 60vw, 18vw" width="960" height="1324" alt="Павел Громов" loading="lazy"></div>
+            <figcaption><b>Павел Громов</b><br>директор по перевозкам</figcaption>
+            <blockquote><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> «Пятеро инженеров вошли в проект так, будто работали у нас всегда.»</p></blockquote>
+            <p class="label">Северпорт</p>
+          </figure>
+        </li>
+        <li>
+          <figure class="review">
+            <div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/sokolova-960.webp" srcset="/diff/img/people/sokolova-480.webp 480w, /diff/img/people/sokolova-960.webp 960w" sizes="(max-width: 767px) 60vw, 18vw" width="960" height="1324" alt="Марина Соколова" loading="lazy"></div>
+            <figcaption><b>Марина Соколова</b><br>руководитель выплат</figcaption>
+            <blockquote><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> «Модель готовит разбор, решаем мы. Очередь закончилась в первый месяц.»</p></blockquote>
+            <p class="label">Зонт</p>
+          </figure>
+        </li>
+        <li>
+          <figure class="review">
+            <div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/ahmetov-960.webp" srcset="/diff/img/people/ahmetov-480.webp 480w, /diff/img/people/ahmetov-960.webp 960w" sizes="(max-width: 767px) 60vw, 18vw" width="960" height="1324" alt="Тимур Ахметов" loading="lazy"></div>
+            <figcaption><b>Тимур Ахметов</b><br>директор по продукту</figcaption>
+            <blockquote><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> «Сразу сказали, какие три функции нам не нужны. Это сберегло два месяца.»</p></blockquote>
+            <p class="label">Сойка</p>
+          </figure>
+        </li>
+        <li>
+          <figure class="review">
+            <div class="frame" data-panels="2" style="--ratio: 0.725"><img src="/diff/img/people/cyrenova-960.webp" srcset="/diff/img/people/cyrenova-480.webp 480w, /diff/img/people/cyrenova-960.webp 960w" sizes="(max-width: 767px) 60vw, 18vw" width="960" height="1324" alt="Дарья Цыренова" loading="lazy"></div>
+            <figcaption><b>Дарья Цыренова</b><br>руководитель разработки</figcaption>
+            <blockquote><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> «Отчёт прочитали вслух на общем созвоне. Поняли все, даже бухгалтерия.»</p></blockquote>
+            <p class="label">Стрекоза</p>
+          </figure>
+        </li>
+      </ul>
+    </section>
+    <section class="section section--paper faq" id="voprosy" aria-labelledby="voprosy-title">
+      <div class="head">
+        <h2 id="voprosy-title">Вопросы</h2>
+      </div>
+      <div class="folds">
+        <details open>
+          <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Сколько стоит проект и от чего зависит цена?</span></summary>
+          <div class="answer">
+            <div class="answer__thesis"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Цену назовём после первого разбора</p></div>
+            <div class="answer__text">
+              <p>Аудит стоит от 180 000 ₽, разработка от 900 000 ₽. На сумму влияют четыре вещи:</p>
+              <ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>сколько экранов и ролей в первой версии</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>с какими программами нужно связать сервис</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>есть ли готовый дизайн</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>как быстро нужен запуск</span></li></ul>
+              <a class="button" href="/diff/uslugi/razrabotka/">Разработка под ключ</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Что, если задача пока не описана?</span></summary>
+          <div class="answer">
+            <div class="answer__thesis"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Хватит одного разговора</p></div>
+            <div class="answer__text">
+              <p>Расскажите своими словами, что мешает или чего не хватает. После созвона вы получите:</p>
+              <ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>описание задачи на одной странице</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>список того, что войдёт в первую версию, а что подождёт</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>срок и вилку по цене</span></li></ul>
+              <a class="button" href="/diff/uslugi/razrabotka/">Разработка под ключ</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Можно прийти с чужим кодом?</span></summary>
+          <div class="answer">
+            <div class="answer__thesis"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Да, с этого начинается половина проектов</p></div>
+            <div class="answer__text">
+              <p>Сначала аудит: за две недели поймём, что с кодом и стоит ли его сохранять. Обычно выясняется одно из трёх:</p>
+              <ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>код живой, нужно убрать узкие места</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>часть оставляем, часть дешевле переписать</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>проще начать заново, и мы покажем почему</span></li></ul>
+              <a class="button" href="/diff/uslugi/audit/">Аудит и ускорение</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Кому принадлежит код?</span></summary>
+          <div class="answer">
+            <div class="answer__thesis"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Вам, с первого дня</p></div>
+            <div class="answer__text">
+              <p>Репозиторий создаём на вашем аккаунте. У вас остаётся всё:</p>
+              <ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>код и его история</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>дизайн и исходники</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>доступы к серверам и сервисам</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>документация, по которой проект примет другая команда</span></li></ul>
+              <a class="button" href="/diff/uslugi/razrabotka/">Разработка под ключ</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Что происходит после релиза?</span></summary>
+          <div class="answer">
+            <div class="answer__thesis"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><p><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Остаёмся рядом</p></div>
+            <div class="answer__text">
+              <p>Первый месяц следим за сервисом без доплаты. Дальше выбираете сами:</p>
+              <ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>поддержка по часам</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>инженер в вашей команде</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>передача дел вашим разработчикам</span></li></ul>
+              <a class="button" href="/diff/uslugi/komanda/">Команда в помощь</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="tall" aria-hidden="true"><span class="tall__light" style="--x:38;--w:22;--y:22;--i:0;--from:var(--violet-300);--to:var(--yellow-300)"><i></i></span><i class="tall__panel" style="--x:38;--w:22;--y:22;--i:0"></i><span class="tall__light" style="--x:60;--w:33;--y:8;--i:1;--from:var(--violet-400);--to:var(--blue-300)"><i></i></span><i class="tall__panel" style="--x:60;--w:33;--y:8;--i:1"></i></div>
+      <h2 class="caps" id="cta-title"><span>Первый релиз</span> <span>через <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 4 недели</span></h2>
+      <div class="head__side">
+        <p>Начнём с разговора: полчаса, без обязательств</p>
+        <a class="button" href="/diff/kontakty/">Обсудить проект</a>
+      </div>
+      <p class="rating"><span class="rating__mark" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><span><b>4,9</b> / 5 <span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L10 15.400l-5.700 3.100 1.200-6.400L.800 7.700l6.400-.800z"/></svg></span><br>средняя оценка клиентов после релиза</span></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__about">Студия разработки ПО. Ускоряем, запускаем, усиливаем и показываем разницу.</p>
+      <nav aria-label="Услуги в подвале">
+        <h2>Услуги</h2>
+        <ul><li><a href="/diff/uslugi/audit/">Аудит и ускорение</a></li><li><a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></li><li><a href="/diff/uslugi/komanda/">Команда в помощь</a></li><li><a href="/diff/uslugi/ii/">Данные и ИИ</a></li></ul>
+      </nav>
+      <nav aria-label="Разделы в подвале">
+        <h2>Разделы</h2>
+        <ul><li><a href="#kejsy">Кейсы</a></li><li><a href="#kak-rabotaem">Как работаем</a></li><li><a href="#otzyvy">Отзывы</a></li><li><a href="#voprosy">Вопросы</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__logo" aria-hidden="true"><svg class="visually-hidden" aria-hidden="true"><linearGradient id="footer-mark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9B99FF"/><stop offset=".45" stop-color="#D9B0E6"/><stop offset="1" stop-color="#FFC36A"/></linearGradient></svg><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span></p>
+      <a class="footer__write" href="/diff/kontakty/"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Написать нам</a>
+    </div>
+    <p class="footer__end">© 2026 DIFF</p>
+  </footer>
+  <dialog class="drawer" id="kejs-gryadka" aria-labelledby="kejs-gryadka-title" data-color="yellow">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Грядка <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Доставка фермерских продуктов</p><a class="drawer__close" href="#kejsy" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-gryadka-title">Каталог «Грядки» открывается в семь раз быстрее</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--gryadka" data-version="after" role="img" aria-label="Новый каталог «Грядки» в телефоне: крупные фото, цена и кнопка «В корзину»"><div class="ui__view"><div class="g-phone "><div><div class="g-status"><b>9:41</b><i></i></div>
+  <div class="g-new">
+    <div class="g-new__bar"><b>Грядка</b><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12zM13.500 13.500 18 18"/></svg></div>
+    <div class="g-new__tabs"><b>Всё</b><span>Овощи</span><span>Хлеб</span><span>Сыры</span></div>
+    <div class="g-new__big"><img src="/diff/img/ui/food-tomatoes-720.webp" srcset="/diff/img/ui/food-tomatoes-320.webp 320w, /diff/img/ui/food-tomatoes-720.webp 720w" sizes="340px" width="720" height="720" alt="" loading="lazy"><div><b>Томаты</b><span>1 кг, ферма «Заречье»</span></div><div class="g-new__buy"><b>320 ₽</b><u>В корзину</u></div></div>
+    <div class="g-new__pair"><div><img src="/diff/img/ui/food-bread-720.webp" srcset="/diff/img/ui/food-bread-320.webp 320w, /diff/img/ui/food-bread-720.webp 720w" sizes="170px" width="720" height="720" alt="" loading="lazy"><b>Хлеб на закваске</b><span>600 г</span><div><b>240 ₽</b><u>+</u></div></div><div><img src="/diff/img/ui/food-cheese-720.webp" srcset="/diff/img/ui/food-cheese-320.webp 320w, /diff/img/ui/food-cheese-720.webp 720w" sizes="170px" width="720" height="720" alt="" loading="lazy"><b>Сыр фермерский</b><span>500 г</span><div><b>890 ₽</b><u>+</u></div></div></div>
+  </div></div></div></div></div></div><div class="compare__before"><div class="ui ui--gryadka" data-version="before" role="img" aria-label="Старый каталог «Грядки» в телефоне: мелкие фото, поверх товаров висит баннер"><div class="ui__view"><div class="g-phone "><div><div class="g-status"><b>9:41</b><i></i></div>
+  <div class="g-old">
+    <div class="g-old__bar"><b>ГРЯДКА.</b><span>Меню</span><span>Вход</span><span>Корзина (0)</span></div>
+    <div class="g-old__search"><i>Поиск по каталогу…</i><u>Найти</u></div>
+    <div class="g-old__path">Главная / Каталог / Все товары / Стр. 1 из 38</div>
+    <div class="g-old__grid"><div><img src="/diff/img/ui/food-tomatoes-720.webp" srcset="/diff/img/ui/food-tomatoes-320.webp 320w, /diff/img/ui/food-tomatoes-720.webp 720w" sizes="80px" width="720" height="720" alt="" loading="lazy"><u>Томаты</u><small>1 кг, арт. 3207</small><small>320 ₽</small></div><div><img src="/diff/img/ui/food-bread-720.webp" srcset="/diff/img/ui/food-bread-320.webp 320w, /diff/img/ui/food-bread-720.webp 720w" sizes="80px" width="720" height="720" alt="" loading="lazy"><u>Хлеб на закваске</u><small>600 г, арт. 2407</small><small>240 ₽</small></div><div><img src="/diff/img/ui/food-cheese-720.webp" srcset="/diff/img/ui/food-cheese-320.webp 320w, /diff/img/ui/food-cheese-720.webp 720w" sizes="80px" width="720" height="720" alt="" loading="lazy"><u>Сыр фермерский</u><small>500 г, арт. 8907</small><small>890 ₽</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div><div class="g-old__wait"><s></s><small>загрузка…</small></div></div>
+    <div class="g-old__banner"><b>Скидка 10%</b><span>на первый заказ! Оставьте почту и получите код</span><u>Получить</u><em>×</em></div>
+  </div></div></div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Каталог открывается</dt><dd><span>6 с</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 0,8 с</dd></div><div><dt>Брошенных корзин</dt><dd><span>71%</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 48%</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Каталог на телефоне открывался шесть секунд, и покупатели уходили с полной корзиной. Команда полгода искала причину в серверах.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Нашли один тяжёлый запрос, который повторялся для каждого товара</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Сжали фото и перестали загружать их все сразу</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Перерисовали каталог: цена и кнопка теперь под большим пальцем</span></li></ul>
+        <h3>Итог</h3><p>Каталог открывается меньше чем за секунду. Корзину бросают в полтора раза реже.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/audit/">Аудит и ускорение</a></p><a class="button" href="/diff/kontakty/?usluga=audit">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="kejs-prichal" aria-labelledby="kejs-prichal-title" data-color="blue">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Причал <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Аренда домов и лодок у воды</p><a class="drawer__close" href="#kejsy" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-prichal-title">Бронь домов «Причала» переехала из переписки в сервис за 14 недель</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--prichal" data-version="after" role="img" aria-label="Карточка брони в сервисе «Причал»: дом у озера, 14–17 июля, итого 40 000 рублей"><div class="ui__view">
+  <div class="p-book">
+    <div class="p-book__photo"><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="(max-width: 767px) 92vw, 640px" width="720" height="540" alt="" loading="lazy"><div><b>Дом у озера</b><span>6 гостей, баня, свой причал</span></div></div>
+    <div class="p-book__body">
+      <div class="p-cal"><p><b>14–17 июля</b><span>июль 2026</span></p><div class="p-cal__grid"><small>пн</small><small>вт</small><small>ср</small><small>чт</small><small>пт</small><small>сб</small><small>вс</small><span></span><span></span><span>1</span><span>2</span><span>3</span><span class="is-busy">4</span><span class="is-busy">5</span><span class="is-busy">6</span><span class="is-busy">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="is-on is-first">14</span><span class="is-on">15</span><span class="is-on">16</span><span class="is-on is-last">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="is-busy">24</span><span class="is-busy">25</span><span class="is-busy">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
+      <div class="p-sum">
+        <p><span>3 ночи × 12 000 ₽</span><b>36 000 ₽</b></p>
+        <p class="p-sum__boat"><img src="/diff/img/ui/prichal-boat-720.webp" srcset="/diff/img/ui/prichal-boat-320.webp 320w, /diff/img/ui/prichal-boat-720.webp 720w" sizes="60px" width="720" height="540" alt="" loading="lazy"><span>Лодка на все дни</span><b>4 000 ₽</b></p>
+        <p class="p-sum__all"><span>Итого</span><b>40 000 ₽</b></p>
+        <div class="p-sum__go">Оплатить</div>
+      </div>
+    </div>
+  </div></div></div></div><div class="compare__before"><div class="ui ui--prichal" data-version="before" role="img" aria-label="Бронь дома в переписке: даты, цену и предоплату уточняют сообщениями целый день"><div class="ui__view">
+  <div class="p-chat">
+    <div class="p-chat__bar"><i>П</i><div><b>Причал</b><small>бронь домов</small></div></div>
+    <div class="p-chat__list">
+      <div class="p-msg p-msg--out"><span>Здравствуйте! Дом у озера свободен 14–17 июля?</span><time>10:12</time></div>
+      <div class="p-msg p-msg--in"><span>Добрый день, уточню у хозяина</span><time>11:40</time></div>
+      <div class="p-msg p-msg--in"><span><img src="/diff/img/ui/prichal-house-720.webp" srcset="/diff/img/ui/prichal-house-320.webp 320w, /diff/img/ui/prichal-house-720.webp 720w" sizes="200px" width="720" height="540" alt="" loading="lazy">Вроде свободен. 12 000 за ночь</span><time>15:05</time></div>
+      <div class="p-msg p-msg--out"><span>Три ночи, значит 36 000? И нужна лодка</span><time>15:20</time></div>
+      <div class="p-msg p-msg--in"><span>Лодка 4 000, всего 40 000. Предоплату на карту, чек пришлите сюда</span><time>18:47</time></div>
+      <div class="p-msg p-msg--out"><span>А если даты уже кто-то занял?</span><time>18:52</time></div>
+    </div>
+    <div class="p-chat__input"><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 9l-5.500 5.500a3 3 0 0 1-4.300-4.300l6-6a2 2 0 0 1 2.900 2.900l-6 6"/></svg><span>Сообщение</span></div>
+  </div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Бронь дома</dt><dd><span>переписка</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> оплата на сайте</dd></div><div><dt>Первый релиз</dt><dd>4 недели</dd></div><div><dt>Весь сервис</dt><dd>14 недель</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Даты и цены уточняли в мессенджерах. Дом могли пообещать двоим, а предоплату искали в банковской выписке.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>За четыре недели запустили календарь и оплату для трёх домов</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Добавили лодки, скидки и личный кабинет владельца</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Связали брони с бухгалтерией</span></li></ul>
+        <h3>Итог</h3><p>Гость сам выбирает даты и платит. Двойных броней больше нет.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></p><a class="button" href="/diff/kontakty/?usluga=razrabotka">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="kejs-severport" aria-labelledby="kejs-severport-title" data-color="violet">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Северпорт <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Перевозка грузов по северным портам</p><a class="drawer__close" href="#kejsy" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-severport-title">«Северпорт» выпускает три релиза в неделю вместо одного в месяц</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--severport" data-version="after" role="img" aria-label="Новая панель рейсов «Северпорта»: опаздывающие суда сверху, у каждого виден путь"><div class="ui__view">
+  <div class="s-new">
+    <div class="s-new__bar"><b>Северпорт</b></div>
+    <div class="s-new__sums"><div class="is-late"><b>2</b>опаздывают</div><div><b>3</b>идут по плану</div><div><b>1</b>на погрузке</div></div>
+    <div class="s-new__list">
+  <div class="s-trip is-late"><b>Онега</b><small>СП-214</small>
+    <div class="s-trip__way" style="--way: 71%"><span>Архангельск</span><span>Мурманск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>+6 ч</em><time>14.07 18:00</time></div>
+  <div class="s-trip is-late"><b>Двина</b><small>СП-207</small>
+    <div class="s-trip__way" style="--way: 35%"><span>Мурманск</span><span>Дудинка</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>+2 ч</em><time>15.07 14:00</time></div>
+  <div class="s-trip"><b>Печора</b><small>СП-211</small>
+    <div class="s-trip__way" style="--way: 62%"><span>Архангельск</span><span>Нарьян-Мар</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>14.07 21:00</time></div>
+  <div class="s-trip"><b>Мезень</b><small>СП-216</small>
+    <div class="s-trip__way" style="--way: 48%"><span>Сабетта</span><span>Мурманск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>15.07 09:30</time></div>
+  <div class="s-trip"><b>Варзуга</b><small>СП-219</small>
+    <div class="s-trip__way" style="--way: 4%"><span>Кандалакша</span><span>Архангельск</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>Погрузка</em><time>16.07 07:00</time></div>
+  <div class="s-trip"><b>Кулой</b><small>СП-220</small>
+    <div class="s-trip__way" style="--way: 18%"><span>Мурманск</span><span>Певек</span><i><svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h14l-2 5H5zM6 11V6h6l2 5"/></svg></i></div>
+    <em>По плану</em><time>19.07 12:00</time></div></div>
+  </div></div></div></div><div class="compare__before"><div class="ui ui--severport" data-version="before" role="img" aria-label="Старый экран «Северпорта»: таблица рейсов, статусы записаны текстом в последнем столбце"><div class="ui__view">
+  <div class="s-old">
+    <div class="s-old__bar"><b>Рейсы июль (2)</b></div>
+    <div class="s-old__cell"><i>F3</i><span>опаздывает 6 ч</span></div>
+    <table><tr class="s-old__cols"><td></td><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+      <tr class="s-old__names"><th>1</th><td>Рейс</td><td>Судно</td><td>Откуда</td><td>Куда</td><td>План</td><td>Статус</td></tr>
+      <tr><th>2</th><td>СП-211</td><td>Печора</td><td>Архангельск</td><td>Нарьян-Мар</td><td>14.07 21:00</td><td>в пути</td></tr><tr><th>3</th><td>СП-214</td><td>Онега</td><td>Архангельск</td><td>Мурманск</td><td>14.07 18:00</td><td class="is-on">в пути, опаздывает 6 ч</td></tr><tr><th>4</th><td>СП-216</td><td>Мезень</td><td>Сабетта</td><td>Мурманск</td><td>15.07 09:30</td><td>в пути</td></tr><tr><th>5</th><td>СП-207</td><td>Двина</td><td>Мурманск</td><td>Дудинка</td><td>15.07 14:00</td><td>в пути, опаздывает 2 ч</td></tr><tr><th>6</th><td>СП-219</td><td>Варзуга</td><td>Кандалакша</td><td>Архангельск</td><td>16.07 07:00</td><td>погрузка</td></tr><tr><th>7</th><td>СП-220</td><td>Кулой</td><td>Мурманск</td><td>Певек</td><td>19.07 12:00</td><td>в пути</td></tr><tr><th>8</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>9</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>12</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>13</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>14</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>15</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>16</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>17</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>18</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <div class="s-old__tabs"><b>Июль</b><span>Июнь</span><span>Май</span><span>Лист 14</span></div>
+  </div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Релизы</dt><dd><span>раз в месяц</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 3 в неделю</dd></div><div><dt>Пять инженеров начали</dt><dd>через 9 дней</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Два разработчика вели и панель рейсов, и поддержку. Диспетчеры искали задержки глазами в таблице на сотни строк.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Подключили пять инженеров к команде клиента</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Настроили автоматические проверки и выпуск по кнопке</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Вместе с диспетчерами переделали экран рейсов</span></li></ul>
+        <h3>Итог</h3><p>Новое выходит три раза в неделю. Задержку видно сразу, а не после звонка капитана.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/komanda/">Команда в помощь</a></p><a class="button" href="/diff/kontakty/?usluga=komanda">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="kejs-zont" aria-labelledby="kejs-zont-title" data-color="pink">
+    <div class="drawer__page">
+      <div class="drawer__top"><p class="label">Зонт <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Страхование жилья</p><a class="drawer__close" href="#kejsy" aria-label="Закрыть кейс"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></a></div>
+      <h2 id="kejs-zont-title">«Зонт» разбирает заявление за две минуты вместо сорока</h2>
+      <div class="compare">
+        <div class="frame compare__frame" data-panels="2"><div class="compare__after"><div class="ui ui--zont" data-version="after" role="img" aria-label="Новый экран «Зонта»: поля формы заполнены из бланка, спорная сумма ждёт проверки"><div class="ui__view">
+  <div class="z-new"><div class="z-new__bar"><b>Зонт</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Разобрано за 2 минуты</p><div><small>Номер полиса</small><span>44-1082-7<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Дата события</small><span>3 ноября 2026<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Заявитель</small><span>Ольга Миронова<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div><small>Что случилось</small><span>Залив соседями<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9"/></svg></span></div><div class="is-odd"><small>Сумма ущерба</small><span>84 300 ₽<svg class="ui__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8M10 15.500v.500"/></svg></span><em>Проверьте: цифра читается нечётко</em></div><div class="z-form__go"><u>Подтвердить</u></div></div>
+    </div>
+  </div></div></div></div><div class="compare__before"><div class="ui ui--zont" data-version="before" role="img" aria-label="Старая программа «Зонта»: слева бланк заявления, справа пустая форма для ручного ввода"><div class="ui__view">
+  <div class="z-old"><div class="z-old__bar"><b>Ввод заявлений</b></div>
+    <div class="z-both">
+  <div class="z-paper"><small>Страховая компания «Зонт»</small><b>Заявление</b>
+    <p><small>Номер полиса</small><i>44-1082-7</i></p><p><small>Дата события</small><i>3 ноября 2026</i></p><p><small>Заявитель</small><i>Ольга Миронова</i></p><p><small>Что случилось</small><i>Залив соседями</i></p><p><small>Сумма ущерба</small><i class="is-odd">84 300 ₽</i></p>
+    <p class="z-paper__sign"><small>Подпись</small><i>Миронова</i></p>
+  </div>
+      <div class="z-form"><p>Скан 14 из 63</p><div><small>Номер полиса*</small><span class="is-on"></span></div><div><small>Дата события*</small><span></span></div><div><small>Заявитель*</small><span></span></div><div><small>Что случилось*</small><span></span></div><div><small>Сумма ущерба*</small><span></span></div><div class="z-form__go"><u>Сохранить</u><u>Отмена</u></div></div>
+    </div>
+  </div></div></div></div></div>
+        <span class="compare__grip" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg></span>
+        <input type="range" min="8" max="92" value="50" step="1" aria-label="Граница между старым и новым экраном">
+        <p class="compare__sides label"><span>Было</span><span>Стало</span></p>
+      </div>
+      <dl class="figures"><div><dt>Разбор заявления</dt><dd><span>40 минут</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> 2 минуты</dd></div><div><dt>Решение принимает</dt><dd>сотрудник</dd></div></dl>
+      <div class="drawer__story">
+        <h3>Задача</h3><p>Заявления приходят от руки и на разных бланках. Сотрудник перепечатывал их в программу и сверял с полисом.</p>
+        <h3>Что сделали</h3><ul><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Собрали тысячу старых заявлений и разметили верные ответы</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Научили модель находить поля и показывать, откуда они взяты</span></li><li><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg><span>Отправляем спорные места человеку</span></li></ul>
+        <h3>Итог</h3><p>Сотрудник проверяет готовое, а не перепечатывает. Решение о выплате остаётся за ним.</p>
+      </div>
+      <div class="drawer__end"><p>Услуга: <a href="/diff/uslugi/ii/">Данные и ИИ</a></p><a class="button" href="/diff/kontakty/?usluga=ii">Обсудить похожую задачу</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

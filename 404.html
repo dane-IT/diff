@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EDF1F4">
+  <!-- Разрешение на переход между страницами. Здесь, а не в стилях: страницу могут показать раньше, чем загрузятся стили -->
+  <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  
+  <meta name="robots" content="noindex">
+  <title>Такой страницы нет | DIFF</title>
+  <meta name="description" content="Страница не нашлась. Вернитесь на главную DIFF: там все услуги и кейсы студии.">
+  <link rel="canonical" href="https://dane-it.github.io/diff/404.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Такой страницы нет | DIFF">
+  <meta property="og:description" content="Страница не нашлась. Вернитесь на главную DIFF: там все услуги и кейсы студии.">
+  <meta property="og:url" content="https://dane-it.github.io/diff/404.html">
+  <meta property="og:image" content="https://dane-it.github.io/diff/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/diff/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/diff/assets/geist-B3LM1Hgb.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Страницу услуги Chrome открывает заранее, пока курсор на полосе: фото успевает загрузиться до перехода -->
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".strip a, .next a, .services-menu a"},"eagerness":"moderate"}]}</script>
+  <script>
+    // До первой отрисовки: стили различают страницу со скриптами и без них, а первый экран — первый вход, переход внутри сайта и «Назад»
+    (() => {
+      const { documentElement: root, referrer } = document;
+      const { type } = performance.getEntriesByType('navigation')[0] ?? {};
+      root.dataset.js = '';
+      // Скрипт не загрузился — показываем страницу так же, как без JavaScript
+      addEventListener('error', ({ target }) => { if (target.tagName === 'SCRIPT') delete root.dataset.js; }, true);
+      if (type === 'back_forward') root.dataset.entry = 'back';
+      // Место на странице возвращает сам браузер, и с плавной прокруткой он катил бы её от начала. Плавность включит первое действие
+      if (type === 'back_forward' || type === 'reload') {
+        root.style.scrollBehavior = 'auto';
+        for (const act of ['pointerdown', 'keydown']) addEventListener(act, () => { root.style.scrollBehavior = ''; }, { once: true, capture: true });
+      }
+      if (type === 'navigate' && referrer.startsWith(location.origin + '/diff/')) root.dataset.entry = 'inside';
+
+      // Полоса, которая ведёт на новую страницу, на время перехода получает имя её первого экрана
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (!viewTransition || !activation) return;
+        const { pathname } = new URL(activation.entry.url);
+        const link = [...document.querySelectorAll('.strip[data-open] a, .next a')].find((a) => a.pathname === pathname);
+        const { top, bottom } = link?.getBoundingClientRect() ?? {};
+        const grows = bottom > 0 && top < innerHeight && activation.navigationType === 'push';
+        const named = [[document.querySelector('.intro'), 'none'], ...(grows ? [[link.parentElement, 'service'], [link, 'service-text']] : [])].filter(([element]) => element);
+        for (const [{ style }, name] of named) style.viewTransitionName = name;
+        viewTransition.finished.finally(() => { for (const [{ style }] of named) style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+  <script type="module" crossorigin src="/diff/assets/index-BeQIqFeN.js"></script>
+  <link rel="stylesheet" crossorigin href="/diff/assets/index-YU_ImzpR.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  
+  <header class="header">
+    <a class="header__logo" href="/diff/" aria-label="DIFF студия разработки ПО, на главную"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span> <span class="header__about">студия <br>разработки ПО</span></a>
+    <nav class="header__nav" aria-label="Разделы">
+      <ul>
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li>
+          <button type="button" popovertarget="spisok-uslug">Услуги <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="services-menu" id="spisok-uslug" popover><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b><span>Найдём, что тормозит, и уберём</span></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b><span>От идеи до первого релиза</span></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b><span>Инженеры в ваш процесс</span></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b><span>Рутину делает модель, решает человек</span></a></li>
+          </ul></div>
+        </li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="button header__cta" href="/diff/kontakty/">Обсудить проект</a>
+    <button class="header__open" type="button" data-open-menu>Меню</button>
+    <dialog class="menu" aria-label="Меню">
+      <div class="menu__top"><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span><form method="dialog"><button>Закрыть</button></form></div>
+      <ul class="menu__main">
+        <li><a href="/diff/#kejsy">Кейсы</a></li>
+        <li><p>Услуги</p><ul>
+          <li><a data-color="yellow" href="/diff/uslugi/audit/"><b>Аудит и ускорение</b></a></li>
+          <li><a data-color="blue" href="/diff/uslugi/razrabotka/"><b>Разработка под ключ</b></a></li>
+          <li><a data-color="violet" href="/diff/uslugi/komanda/"><b>Команда в помощь</b></a></li>
+          <li><a data-color="pink" href="/diff/uslugi/ii/"><b>Данные и ИИ</b></a></li>
+        </ul></li>
+        <li><a href="/diff/#kak-rabotaem">Как работаем</a></li>
+        <li><a href="/diff/#otzyvy">Отзывы</a></li>
+        <li><a href="/diff/#voprosy">Вопросы</a></li>
+      </ul>
+      <a class="button" href="/diff/kontakty/">Обсудить проект</a>
+    </dialog>
+  </header>
+  <main id="main">
+    <section class="lost">
+      <div class="tall" aria-hidden="true"><span class="tall__light" style="--x:44;--w:20;--y:40;--i:0;--from:var(--violet-300);--to:var(--yellow-300)"><i></i></span><i class="tall__panel" style="--x:44;--w:20;--y:40;--i:0"></i><span class="tall__light" style="--x:64;--w:31;--y:18;--i:1;--from:var(--violet-400);--to:var(--blue-300)"><i></i></span><i class="tall__panel" style="--x:64;--w:31;--y:18;--i:1"></i></div>
+      <h1 class="caps">Такой страницы <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> нет</h1>
+      <a class="button" href="/diff/">На главную</a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__about">Студия разработки ПО. Ускоряем, запускаем, усиливаем и показываем разницу.</p>
+      <nav aria-label="Услуги в подвале">
+        <h2>Услуги</h2>
+        <ul><li><a href="/diff/uslugi/audit/">Аудит и ускорение</a></li><li><a href="/diff/uslugi/razrabotka/">Разработка под ключ</a></li><li><a href="/diff/uslugi/komanda/">Команда в помощь</a></li><li><a href="/diff/uslugi/ii/">Данные и ИИ</a></li></ul>
+      </nav>
+      <nav aria-label="Разделы в подвале">
+        <h2>Разделы</h2>
+        <ul><li><a href="/diff/#kejsy">Кейсы</a></li><li><a href="/diff/#kak-rabotaem">Как работаем</a></li><li><a href="/diff/#otzyvy">Отзывы</a></li><li><a href="/diff/#voprosy">Вопросы</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__logo" aria-hidden="true"><svg class="visually-hidden" aria-hidden="true"><linearGradient id="footer-mark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9B99FF"/><stop offset=".45" stop-color="#D9B0E6"/><stop offset="1" stop-color="#FFC36A"/></linearGradient></svg><span class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 1l16 5.82v14L2 15zM14 10.4 30 16.22v14l-16-5.82z"/></svg><span class="logo__name">DIFF</span></span></p>
+      <a class="footer__write" href="/diff/kontakty/"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M10.5 3.5 17 10l-6.500 6.500"/></svg> Написать нам</a>
+    </div>
+    <p class="footer__end">© 2026 DIFF</p>
+  </footer>
+</body>
+</html>
